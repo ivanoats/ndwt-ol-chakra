@@ -11,10 +11,10 @@ from release `2026-11-18.0`. The broader OpenPOIs layer below remains a proposal
 OpenLayers displays the pilot markers at zoom 13 and above. Enabling the overlay
 frames the four destinations.
 
-| Extract | Bounding box (west, south, east, north) | All place records | Selected |
-| --- | --- | ---: | ---: |
-| Hood River and opposite bank | -121.54, 45.69, -121.48, 45.73 | 1,610 | 4 |
-| Lewiston and Clarkston | -117.05, 46.39, -116.96, 46.45 | 2,124 | 0 |
+| Extract                      | Bounding box (west, south, east, north) | All place records | Selected |
+| ---------------------------- | --------------------------------------- | ----------------: | -------: |
+| Hood River and opposite bank | -121.54, 45.69, -121.48, 45.73          |             1,610 |        4 |
+| Lewiston and Clarkston       | -117.05, 46.39, -116.96, 46.45          |             2,124 |        0 |
 
 To repeat the extract, use the Overture CLI with each bounding box:
 
@@ -27,12 +27,12 @@ Screen the current taxonomy for paddler services and retain reviewed GERS IDs.
 The shipped sample preserves the record IDs and source licenses. Operator links
 replace two video URLs. White Salmon listings across the Columbia were excluded.
 
-| Operator-checked destination | Approximate pedestrian route from Hood River Marina |
-| --- | ---: |
-| History Museum of Hood River County | 0.09 km |
-| Best Western Plus Hood River Inn | 0.80 km |
-| Big Winds | 1.04 km |
-| Safeway | 2.71 km |
+| Operator-checked destination        | Approximate pedestrian route from Hood River Marina |
+| ----------------------------------- | --------------------------------------------------: |
+| History Museum of Hood River County |                                             0.09 km |
+| Best Western Plus Hood River Inn    |                                             0.80 km |
+| Big Winds                           |                                             1.04 km |
+| Safeway                             |                                             2.71 km |
 
 Distances come from the OSM-based routing.openstreetmap.de routed-foot service,
 from the NDWT point to each place point. Endpoint snaps were within 24 m.

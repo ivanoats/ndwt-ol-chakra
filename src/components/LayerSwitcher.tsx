@@ -9,11 +9,7 @@ import { useTileHealth } from '../store/tile-health';
 import { classify, type HealthStatus } from './tile-health-tracker';
 
 export type BaseMapId =
-  | 'osm'
-  | 'usgs'
-  | 'opentopomap'
-  | 'aerial'
-  | 'noaa-charts';
+  'osm' | 'usgs' | 'opentopomap' | 'aerial' | 'noaa-charts';
 export type OverlayId = 'openseamap' | 'hiking' | 'services';
 
 interface LayerSwitcherProps {
