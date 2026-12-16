@@ -38,13 +38,40 @@ Distances come from the OSM-based routing.openstreetmap.de routed-foot service,
 from the NDWT point to each place point. Endpoint snaps were within 24 m.
 These estimates describe mapped routes and have not been field-checked.
 
-The North Lewiston Ramp record has whole-degree coordinates (-116, 46).
-Its description gives Clearwater mile 3.5. USACE places Clearwater Park
-at mile 2, so it does not establish a match. Hold landing-specific results
-until WWTA or the site manager confirms the coordinates. The town extract also
-shows duplicate pharmacy records in Clarkston, one with a Fort Worth URL.
+## North Lewiston Ramp verification (December 16, 2026)
 
-[USACE Clearwater Park](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Clearwater-Park/)
+Use the existing Clearwater Ramp point **[-116.983513, 46.430046]** (GeoJSON
+longitude, latitude) as the walking origin for **Steelhead Park Boat Ramp**.
+This is a map-based identification. No field survey was performed.
+
+The [USACE Lower Granite master plan, printed page 90](https://www.nww.usace.army.mil/Portals/28/181003_revised_LGMP_main.pdf#page=90)
+identifies North Lewiston Ramp and Clearwater Ramp as former names of
+Steelhead Park on the north bank at Clearwater river mile 3.1. The Corps
+lists Nez Perce County as manager. [Clearwater Park](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Clearwater-Park/)
+is a separate site at mile 2.
+
+| Legacy NDWT site | Recorded mile | Evidence in the trail data |
+| --- | ---: | --- |
+| 11 North Lewiston Ramp | 3.5 | Whole-degree point about 89.5 km from the ramp |
+| 12 Clearwater Ramp | 3 | Point at the ramp between the docks |
+| 209 Steelhead Park | 4 | About 17 m west of site 12. Notes refer to North Lewiston Ramp |
+
+[Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-116.9852,46.4291,-116.9818,46.4314&bboxSR=4326&imageSR=4326&size=800,540&format=jpg&f=image)
+shows the ramp at the east end of the parking area.
+[OpenStreetMap node 8304758834](https://www.openstreetmap.org/node/8304758834)
+names the slipway and lies about 0.25 m from site 12. That measures agreement
+between records, not survey accuracy. The [mapped access road](https://www.openstreetmap.org/way/893570764)
+connects to the path. The foot router snapped site 12 within a meter.
+
+For the services layer, count the launch once and keep the old names
+searchable. Preserve existing site links and check conflicting facility
+flags before consolidating the public records.
+
+Check Clarkston destinations from a local launch separately. A
+[trial walk between site 12 and Greenbelt Ramp](https://routing.openstreetmap.de/routed-foot/route/v1/driving/-116.983513,46.430046;-117.036083,46.41935?overview=false)
+snapped the Greenbelt endpoint about 126 m away. Verify that access point
+before quoting walking distances. The town extract also contains duplicate
+Clarkston pharmacy listings, one with a Fort Worth URL.
 
 ## What is OpenPOIs?
 
