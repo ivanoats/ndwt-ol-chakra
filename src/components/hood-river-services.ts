@@ -21,7 +21,9 @@ const linkClass = css({
   whiteSpace: 'nowrap',
 });
 
-export function addServiceMarkers(map: Map) {
+type ServiceMap = Pick<Map, 'getView' | 'addOverlay' | 'removeOverlay'>;
+
+export function addServiceMarkers(map: ServiceMap) {
   const markers = services.map(({ geometry, properties }) => {
     const link = document.createElement('a');
     link.href = properties.website;
