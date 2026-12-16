@@ -15,7 +15,11 @@
 // Both are 301s. Search engines follow short chains fine, and an
 // unknown id falls through to the site index instead of a 404.
 
-import { aliasesFor } from '../domain/site-aliases';
+import {
+  aliasesFor,
+  disputedShore,
+  portageGuide,
+} from '../domain/site-aliases';
 
 import { allStaticRoutes, EDITORIAL_SECTIONS, sitePath } from './site-routes';
 
@@ -63,6 +67,7 @@ export const buildRedirects = (sites: readonly LegacySite[]): string => {
   const seen = new Set<string>();
   for (const site of sites) {
     for (const alias of aliasesFor(site.slug)) {
+      if (!alias.legacyId) continue;
       lines.push(
         rule(`${LEGACY_SITE_HOP}/${alias.legacyId}/`, sitePath(site.slug))
       );
@@ -74,6 +79,9 @@ export const buildRedirects = (sites: readonly LegacySite[]): string => {
     lines.push(rule(`${LEGACY_SITE_HOP}/${id}/`, sitePath(site.slug)));
   }
   lines.push(
+    // Keep the old links useful until WWTA confirms the Washington shore point.
+    `${LEGACY_SITE_HOP}/175/  ${portageGuide}  302`,
+    `${sitePath(disputedShore)}  ${portageGuide}  302`,
     rule(`${LEGACY_SITE_HOP}/*`, '/sites/'),
     rule(LEGACY_SITE_PATH, '/sites/'),
     '',

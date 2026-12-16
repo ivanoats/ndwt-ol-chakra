@@ -6,7 +6,11 @@ import { css } from 'styled-system/css';
 
 import { createComposition } from '../composition-root';
 import type { Site } from '../domain';
-import { canonicalSlug } from '../domain/site-aliases';
+import {
+  canonicalSlug,
+  disputedShore,
+  portageGuide,
+} from '../domain/site-aliases';
 import { registerServiceWorker } from '../lib/register-service-worker';
 import { useSelectedSite } from '../store/selected-site';
 
@@ -45,6 +49,10 @@ const useSiteUrlSync = (sites: readonly Site[]) => {
       SITE_QUERY_KEY
     );
     if (slug === null || slug === '') return;
+    if (slug === disputedShore) {
+      window.location.replace(`${portageGuide}#bonneville-dam`);
+      return;
+    }
     const target = canonicalSlug(slug);
     const site = sites.find((s) => s.slug === target);
     if (site !== undefined) useSelectedSite.getState().select(site);

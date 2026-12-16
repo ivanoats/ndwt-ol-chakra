@@ -64,6 +64,64 @@ describe('GeoJsonSiteRepository.list()', () => {
     );
   });
 
+  it('keeps distinct Goose Pasture locations', async () => {
+    stubFetchOk();
+    const sites = await new GeoJsonSiteRepository('/data/ndwt.geojson').list();
+    expect(
+      sites.find((s) => s.slug === 'lower-goose-pasture')?.coordinates
+    ).toEqual({ longitude: -116.925917, latitude: 46.4221 });
+    expect(
+      sites.find((s) => s.slug === 'upper-goose-pasture')?.coordinates
+    ).toEqual({ longitude: -116.9016833, latitude: 46.4350667 });
+    expect(
+      sites.some(
+        ({ coordinates: c }) =>
+          Number.isInteger(c.latitude) && Number.isInteger(c.longitude)
+      )
+    ).toBe(false);
+  });
+
+  it('preserves both Granite Point links', async () => {
+    stubFetchOk();
+    const sites = await new GeoJsonSiteRepository('/data/ndwt.geojson').list();
+    const points = sites.filter((s) => s.name === 'Granite Point');
+    expect(points).toHaveLength(1);
+    expect(points[0]).toMatchObject({
+      slug: 'granite-point',
+      bank: 'North',
+      coordinates: { longitude: -117.357317, latitude: 46.6037 },
+    });
+    const redirects = buildRedirects(sites);
+    for (const [id, suffix] of [
+      [182, '1639845900-30'],
+      [188, '1639845887-25'],
+    ]) {
+      expect(canonicalSlug(`granite-point-mile-113-${suffix}`)).toBe(
+        'granite-point'
+      );
+      expect(
+        redirects
+          .split('\n')
+          .filter((line) => line.startsWith(`/sites/legacy/${id}/`))
+      ).toEqual([`/sites/legacy/${id}/  /sites/granite-point/  301`]);
+    }
+  });
+
+  it('omits the disputed Bonneville waypoint', async () => {
+    stubFetchOk();
+    const sites = await new GeoJsonSiteRepository('/data/ndwt.geojson').list();
+    expect(sites.some((s) => s.slug === 'bonneville-washington-shore')).toBe(
+      false
+    );
+    expect(sites.find((s) => s.slug === 'bonneville-oregon')?.state).toBe('OR');
+    expect(
+      sites.find(
+        (s) =>
+          s.slug === 'bonneville-portage-downstream-hamilton-island-boat-ramp'
+      )?.state
+    ).toBe('WA');
+  });
+
   it('parses every feature in the real dataset', async () => {
     stubFetchOk();
     const repo = new GeoJsonSiteRepository('/data/ndwt.geojson');
