@@ -50,11 +50,11 @@ Steelhead Park on the north bank at Clearwater river mile 3.1. The Corps
 lists Nez Perce County as manager. [Clearwater Park](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Clearwater-Park/)
 is a separate site at mile 2.
 
-| Legacy NDWT site | Recorded mile | Evidence in the trail data |
-| --- | ---: | --- |
-| 11 North Lewiston Ramp | 3.5 | Whole-degree point about 89.5 km from the ramp |
-| 12 Clearwater Ramp | 3 | Point at the ramp between the docks |
-| 209 Steelhead Park | 4 | About 17 m west of site 12. Notes refer to North Lewiston Ramp |
+| Legacy NDWT site       | Recorded mile | Evidence in the trail data                                     |
+| ---------------------- | ------------: | -------------------------------------------------------------- |
+| 11 North Lewiston Ramp |           3.5 | Whole-degree point about 89.5 km from the ramp                 |
+| 12 Clearwater Ramp     |             3 | Point at the ramp between the docks                            |
+| 209 Steelhead Park     |             4 | About 17 m west of site 12. Notes refer to North Lewiston Ramp |
 
 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-116.9852,46.4291,-116.9818,46.4314&bboxSR=4326&imageSR=4326&size=800,540&format=jpg&f=image)
 shows the ramp at the east end of the parking area.
@@ -89,13 +89,13 @@ Select the same city again to remove the links. Each record in
 The Lewiston and Clarkston extract uses the same release and command as
 Hood River with `--bbox=-117.05,46.39,-116.96,46.45`.
 
-| From | Destination and operator link | Routed km | Destination snap |
-| --- | --- | ---: | ---: |
-| Steelhead Park | [Sinclair convenience store](https://stations.sinclairoil.com/id/lewiston/3110-n-and-south-hwy) | 0.32 | 5 m |
-| Steelhead Park | [Super 8](https://www.wyndhamhotels.com/super-8/lewiston-idaho/super-8-by-wyndham-lewiston/overview) | 0.42 | 7 m |
-| Greenbelt Ramp | [Tomato Bros](https://tomatobrothers.com/) | 0.34 | 12 m |
-| Greenbelt Ramp | [Albertsons](https://local.albertsons.com/wa/clarkston/400-bridge-st.html) | 0.54 | 42 m |
-| Greenbelt Ramp | [Asotin County Library](https://www.asotincountylibrary.org/locations) | 1.30 | 18 m |
+| From           | Destination and operator link                                                                        | Routed km | Destination snap |
+| -------------- | ---------------------------------------------------------------------------------------------------- | --------: | ---------------: |
+| Steelhead Park | [Sinclair convenience store](https://stations.sinclairoil.com/id/lewiston/3110-n-and-south-hwy)      |      0.32 |              5 m |
+| Steelhead Park | [Super 8](https://www.wyndhamhotels.com/super-8/lewiston-idaho/super-8-by-wyndham-lewiston/overview) |      0.42 |              7 m |
+| Greenbelt Ramp | [Tomato Bros](https://tomatobrothers.com/)                                                           |      0.34 |             12 m |
+| Greenbelt Ramp | [Albertsons](https://local.albertsons.com/wa/clarkston/400-bridge-st.html)                           |      0.54 |             42 m |
+| Greenbelt Ramp | [Asotin County Library](https://www.asotincountylibrary.org/locations)                               |      1.30 |             18 m |
 
 These are approximate routed-foot distances to the nearest mapped network
 points. The Albertsons route ends about 42 m from its listed point. Check crossings and access locally. The layer links to
