@@ -50,7 +50,7 @@ const useSiteUrlSync = (sites: readonly Site[]) => {
     );
     if (slug === null || slug === '') return;
     if (slug === disputedShore) {
-      window.location.replace(portageGuide + '#bonneville-dam');
+      window.location.replace(`${portageGuide}#bonneville-dam`);
       return;
     }
     const target = canonicalSlug(slug);

@@ -96,14 +96,14 @@ describe('GeoJsonSiteRepository.list()', () => {
       [182, '1639845900-30'],
       [188, '1639845887-25'],
     ]) {
-      expect(canonicalSlug('granite-point-mile-113-' + suffix)).toBe(
+      expect(canonicalSlug(`granite-point-mile-113-${suffix}`)).toBe(
         'granite-point'
       );
       expect(
         redirects
           .split('\n')
-          .filter((line) => line.startsWith('/sites/legacy/' + id + '/'))
-      ).toEqual(['/sites/legacy/' + id + '/  /sites/granite-point/  301']);
+          .filter((line) => line.startsWith(`/sites/legacy/${id}/`))
+      ).toEqual([`/sites/legacy/${id}/  /sites/granite-point/  301`]);
     }
   });
 

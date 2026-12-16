@@ -32,7 +32,7 @@ const fakeSites: readonly Site[] = [
 // jsdom makes location.replace non-configurable. Shadow only location
 // so history changes are still reflected in the URL during the test.
 function openDeepLink(slug: string) {
-  window.history.replaceState(null, '', '/?site=' + slug);
+  window.history.replaceState(null, '', `/?site=${slug}`);
   const replace = vi.fn();
   const realWindow = window;
   vi.stubGlobal(
