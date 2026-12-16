@@ -14,7 +14,7 @@ export type BaseMapId =
   | 'opentopomap'
   | 'aerial'
   | 'noaa-charts';
-export type OverlayId = 'openseamap' | 'hiking';
+export type OverlayId = 'openseamap' | 'hiking' | 'services';
 
 interface LayerSwitcherProps {
   readonly activeBaseMap: BaseMapId;
@@ -282,6 +282,19 @@ export default function LayerSwitcher({
               </button>
             );
           })}
+          <button
+            type="button"
+            aria-pressed={activeOverlays.has('services')}
+            onClick={() => onOverlayToggle('services')}
+            className={layerBtnClass(activeOverlays.has('services'))}
+          >
+            Nearby services (Hood River)
+          </button>
+          {activeOverlays.has('services') && (
+            <small>
+              Zoom in for service links. Data: Overture Maps and Meta.
+            </small>
+          )}
         </div>
       )}
     </div>

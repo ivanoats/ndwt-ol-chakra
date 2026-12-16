@@ -2,6 +2,7 @@
 
 import { Feature, Map, View } from 'ol';
 import type { EventsKey } from 'ol/events';
+import { boundingExtent } from 'ol/extent';
 import Point from 'ol/geom/Point';
 import TileLayer from 'ol/layer/Tile';
 import VectorLayer from 'ol/layer/Vector';
@@ -19,6 +20,7 @@ import type { Site } from '../domain';
 import type { LayerKey } from '../store/tile-health';
 import { useTileHealth } from '../store/tile-health';
 
+import { addServiceMarkers, services } from './hood-river-services';
 import LayerSwitcher, {
   BASE_MAPS,
   type BaseMapId,
@@ -79,6 +81,7 @@ const DEFAULT_OVERLAYS: ReadonlySet<OverlayId> = new Set<OverlayId>([
 ]);
 
 export default function MapComponent({ sites, getSite }: MapComponentProps) {
+  const mapRef = useRef<Map | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const layerRefs = useRef<LayerRefs>({
     osm: null,
@@ -233,6 +236,7 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
         zoom: 7,
       }),
     });
+    mapRef.current = map;
     map.on('click', makeHandleClick(map, getSite));
     map.on('pointermove', makeHandlePointerMove(map));
 
@@ -247,6 +251,7 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
       // doesn't double-count and the old sources can be GC'd once
       // their in-flight requests settle.
       for (const k of tileEventKeys) unByKey(k);
+      mapRef.current = null;
       map.setTarget();
       delete (globalThis as GlobalWithMap).__ndwtMap;
       layerRefs.current = {
@@ -283,7 +288,24 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
     hiking?.setVisible(activeOverlays.has('hiking'));
   }, [activeOverlays]);
 
+  const showServices = activeOverlays.has('services');
+  useEffect(() => {
+    if (showServices && mapRef.current)
+      return addServiceMarkers(mapRef.current);
+    return undefined;
+  }, [showServices, sites, getSite]);
+
   const handleOverlayToggle = (id: OverlayId) => {
+    if (id === 'services' && !showServices) {
+      mapRef.current
+        ?.getView()
+        .fit(
+          boundingExtent(
+            services.map((f) => fromLonLat(f.geometry.coordinates))
+          ),
+          { padding: [60, 45, 60, 45], maxZoom: 15 }
+        );
+    }
     setActiveOverlays((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {

@@ -75,6 +75,27 @@ test.describe('Northwest Discovery Water Trail map', () => {
     await expect.poll(visibility).toEqual([true, false]);
   });
 
+  test('toggles the Hood River services pilot', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Toggle layer switcher' }).click();
+    const toggle = page.getByRole('button', {
+      name: 'Nearby services (Hood River)',
+    });
+    const museum = page.getByRole('link', {
+      name: /Museum: The History Museum/,
+    });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(museum).toHaveCount(0);
+    await toggle.click();
+    await expect(museum).toBeVisible();
+    await expect(museum).toHaveAttribute(
+      'href',
+      'https://www.hoodriverhistorymuseum.org/plan-your-visit/'
+    );
+    await toggle.click();
+    await expect(museum).toHaveCount(0);
+  });
+
   test('serves the GeoJSON dataset as a static asset', async ({ request }) => {
     // Phase 4 inlines the parsed sites into the page tree at build
     // time, so the map no longer fetches /data/ndwt.geojson at
