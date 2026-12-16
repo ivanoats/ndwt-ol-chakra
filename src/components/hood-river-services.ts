@@ -26,8 +26,8 @@ export function addServiceMarkers(map: Map) {
     const link = document.createElement('a');
     link.href = properties.website;
     link.textContent = properties.category;
-    link.title = properties.name + ', ' + properties.address;
-    link.setAttribute('aria-label', properties.category + ': ' + link.title);
+    link.title = `${properties.name}, ${properties.address}`;
+    link.setAttribute('aria-label', `${properties.category}: ${link.title}`);
     link.className = linkClass;
     const marker = new Overlay({
       element: link,

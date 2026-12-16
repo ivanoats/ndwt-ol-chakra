@@ -8,8 +8,7 @@ import { useTileHealth } from '../store/tile-health';
 
 import { classify, type HealthStatus } from './tile-health-tracker';
 
-export type BaseMapId =
-  'osm' | 'usgs' | 'opentopomap' | 'aerial' | 'noaa-charts';
+export type BaseMapId = (typeof BASE_MAPS)[number]['id'];
 export type OverlayId = 'openseamap' | 'hiking' | 'services';
 
 interface LayerSwitcherProps {
@@ -22,13 +21,13 @@ interface LayerSwitcherProps {
 // Exported so other components (e.g. the tile-health banner) can
 // resolve a layer's display label from its id without duplicating the
 // list.
-export const BASE_MAPS: ReadonlyArray<{ id: BaseMapId; label: string }> = [
+export const BASE_MAPS = [
   { id: 'osm', label: 'Street Map' },
   { id: 'usgs', label: 'USGS Topo' },
   { id: 'opentopomap', label: 'OpenTopoMap' },
   { id: 'aerial', label: 'Aerial Imagery' },
   { id: 'noaa-charts', label: 'NOAA Charts' },
-];
+] as const;
 
 const OVERLAYS: Array<{ id: OverlayId; label: string }> = [
   { id: 'openseamap', label: 'Sea Marks' },
