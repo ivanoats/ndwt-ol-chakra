@@ -76,6 +76,28 @@ because the historic records disagree. Greenbelt Ramp (38) uses the
 © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
 The CSV mirror contains the same corrections.
 
+### Coordinate review (December 2026)
+
+The [WWTA feature layer](https://services1.arcgis.com/mfyU5xhFn6YcpuV1/arcgis/rest/services/Washington_Water_Trails/FeatureServer/0)
+provides the point coordinates. These are desktop checks, not a field survey.
+
+- Lower and Upper Goose Pasture (185 and 186) previously shared the
+  whole-degree point 46, -116. The [Clearwater River Guide](https://muleapi.blm.gov/sites/default/files/documents/files/idaho_clearwaterriver_guide-and-maps_0.pdf)
+  lists them separately in that order at highway mileposts 309 and
+  307.5. Those differ from the river miles in our data. The guide
+  lists day use at Lower. Confirm ramp availability before relying
+  on the historic facility flags.
+- Both Granite Point features in the layer plot within a meter of
+  site 188 at Snake mile 113. Retain 188 with the north bank and
+  fee metadata from 182. Both former slugs and legacy IDs still work.
+- The [Census TIGERweb state polygons](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/0)
+  put Washington Shore (175, 45.635167, -121.935017) in Oregon.
+  Withhold this waypoint until WWTA confirms a location. The Oregon
+  point (176) and Hamilton Island (177) fall in their expected states.
+  The [WWTA portage guide](https://www.wwta.org/water-trails/ndwt/ndwt-river-navigation/ndwt-portage-guide/)
+  identifies Hamilton Island downstream and Cascade Locks Marina
+  upstream. The dam markers alone do not establish landing access.
+
 ## Re-generating `ndwt.geojson` from ndwt.org
 
 Future updates are expected to come from WWTA's

@@ -18,7 +18,7 @@ flowchart LR
   boater(["Boater /<br/>trip planner"])
   maintainer(["Maintainer"])
 
-  site["NW Discovery Water Trail map<br/>Static Next.js site<br/>157 launch sites + GPX downloads<br/>+ editorial pages (MDX + TSX)"]
+  site["NW Discovery Water Trail map<br/>Static Next.js site<br/>155 launch sites + GPX downloads<br/>+ editorial pages (MDX + TSX)"]
 
   netlify[("Netlify CDN<br/>HTTPS, deploy previews")]
   github[("GitHub<br/>repo · CI · dependabot")]
@@ -62,7 +62,7 @@ flowchart TB
     css["Atomic CSS<br/>PandaCSS<br/>generated at build time<br/>no runtime CSS-in-JS"]
     sw["Service worker<br/>public/sw.js<br/>cache-first for tile hosts<br/>scoped to TILE_HOSTS allowlist"]
     cache[("Cache Storage<br/>ndwt-tiles-v1<br/>tile blobs, LRU-evicted")]
-    data[("/data/ndwt.geojson<br/>157 sites + facility flags<br/>still served for external GIS")]
+    data[("/data/ndwt.geojson<br/>155 sites + facility flags<br/>still served for external GIS")]
     mdx[("content/*.mdx<br/>editorial articles<br/>safety · navigation · history…")]
   end
 

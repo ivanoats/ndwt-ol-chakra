@@ -100,7 +100,18 @@ describe('buildRedirects', () => {
     expect(last?.[0]).toBe('/ndwt/*');
   });
 
-  it('emits only 301s', () => {
-    for (const tokens of rules(body)) expect(tokens.at(-1)).toBe('301');
+  it('temporarily routes the disputed Bonneville point to the guide', () => {
+    const temporary = rules(body).filter((tokens) => tokens.at(-1) !== '301');
+    expect(temporary).toEqual([
+      ['/sites/legacy/175/', '/river-navigation/portage-guide/', '302'],
+      [
+        '/sites/bonneville-washington-shore/',
+        '/river-navigation/portage-guide/',
+        '302',
+      ],
+    ]);
+    expect(indexOf(body, '/sites/legacy/175/')).toBeLessThan(
+      indexOf(body, '/sites/legacy/*')
+    );
   });
 });

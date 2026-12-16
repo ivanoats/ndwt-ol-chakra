@@ -733,8 +733,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -116,
-          46
+          -116.925917,
+          46.4221
         ]
       }
     },
@@ -1600,7 +1600,7 @@
         "riverSegment": "Lower Granite Lake",
         "riverName": "Snake",
         "riverMile": "113",
-        "bank": "",
+        "bank": "North",
         "season": "",
         "camping": "undeveloped",
         "contact": "",
@@ -1616,7 +1616,8 @@
         "marina-src": "0",
         "adaAccess-src": "0",
         "name": "Granite Point",
-        "state": "WA"
+        "state": "WA",
+        "campingFee": "none"
       },
       "geometry": {
         "type": "Point",
@@ -1694,41 +1695,6 @@
         "coordinates": [
           -118.63432,
           46.437588
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "web-scraper-order": "1639845900-30",
-        "web-scraper-start-url": "http://www.ndwt.org/ndwt/explore/site.asp?site=182",
-        "riverSegment": "Lower Granite Lake",
-        "riverName": "Snake",
-        "riverMile": "113",
-        "bank": "North",
-        "season": "",
-        "camping": "undeveloped",
-        "contact": "",
-        "phone": "",
-        "website": "",
-        "restrooms-src": "0",
-        "potableWater-src": "0",
-        "marineDumpStation-src": "0",
-        "dayUseOnly-src": "1",
-        "picnicShelters-src": "0",
-        "boatRamp-src": "0",
-        "handCarried-src": "0",
-        "marina-src": "0",
-        "adaAccess-src": "0",
-        "name": "Granite Point",
-        "state": "WA",
-        "campingFee": "none"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -117,
-          46
         ]
       }
     },
@@ -2859,41 +2825,6 @@
         "coordinates": [
           -121.04,
           45.663
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "web-scraper-order": "1639845915-36",
-        "web-scraper-start-url": "http://www.ndwt.org/ndwt/explore/site.asp?site=175",
-        "riverSegment": "Bonneville Dam",
-        "riverName": "Columbia",
-        "riverMile": "147",
-        "bank": "WA",
-        "season": "year round",
-        "camping": "undeveloped",
-        "contact": "US Army Corps of Engineers",
-        "phone": "541-374-4556",
-        "website": "",
-        "restrooms-src": "1",
-        "potableWater-src": "0",
-        "marineDumpStation-src": "0",
-        "dayUseOnly-src": "1",
-        "picnicShelters-src": "1",
-        "boatRamp-src": "1",
-        "handCarried-src": "0",
-        "marina-src": "0",
-        "adaAccess-src": "1",
-        "name": "Bonneville(Washington Shore)",
-        "state": "WA",
-        "county": "Skamania"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -121.935017,
-          45.635167
         ]
       }
     },
@@ -4155,7 +4086,7 @@
         "handCarried-src": "0",
         "marina-src": "0",
         "adaAccess-src": "1",
-        "name": "Bonneville(Oregon )",
+        "name": "Bonneville (Oregon)",
         "state": "OR",
         "county": "Multnomah"
       },
@@ -5083,8 +5014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -116,
-          46
+          -116.9016833,
+          46.4350667
         ]
       }
     },

@@ -19,7 +19,7 @@ latitude,longitude,altitude,geometry,﻿web-scraper-order,web-scraper-start-url,
 45.728,-120.65,,Point,1639846011-79,http://www.ndwt.org/ndwt/explore/site.asp?site=132,Lake Umatilla,Columbia,219,S- OR,,Yes,The Dalles Natural Resource Management Office,(541)506-7819,http://tinyurl.com/22j7eb,1,0,0,1,0,1,0,0,0
 46.217682,-119.108862,,Point,1639846083-112,http://www.ndwt.org/ndwt/explore/site.asp?site=99,Lake Wallula,Columbia,329,WA,,,,,,0,0,0,0,0,0,0,0,0
 45.91,-119.55,,Point,1639846039-92,http://www.ndwt.org/ndwt/explore/site.asp?site=119,Lake Umatilla,Columbia,280,OR,year round,Yes,The Dalles Natural Resource Management Office,541-506-7819,,1,0,0,1,0,1,1,0,0
-46,-116,,Point,1639845893-28,http://www.ndwt.org/ndwt/explore/site.asp?site=185,,Clearwater,6,North,,,Idaho Fish and Game,,http://tinyurl.com/28x8kh,0,0,0,1,0,1,0,0,0
+46.4221,-116.925917,,Point,1639845893-28,http://www.ndwt.org/ndwt/explore/site.asp?site=185,,Clearwater,6,North,,,Idaho Fish and Game,,http://tinyurl.com/28x8kh,0,0,0,1,0,1,0,0,0
 46.51208,-116.68378,,Point,1639846257-188,http://www.ndwt.org/ndwt/explore/site.asp?site=21,Clearwater,Clearwater,21,South,,None,Idaho Fish & Game,(208) 334-3700,,1,0,0,0,0,1,1,0,0
 46.585647,-118.220225,,Point,1639846154-144,http://www.ndwt.org/ndwt/explore/site.asp?site=67,Lake West,Snake,59,S -WA,Year round Closed on Tuesdays for both Summer and Winter hours..,Yes,Clarkston Natural Resources Office,509-751-0240,http://tinyurl.com/284x54,1,0,1,1,0,1,1,1,1
 46,-118.986531,,Point,1639846068-105,http://www.ndwt.org/ndwt/explore/site.asp?site=106,Lake Wallula,Columbia,309,,,,,,,0,0,0,0,0,0,0,0,0
@@ -44,10 +44,9 @@ latitude,longitude,altitude,geometry,﻿web-scraper-order,web-scraper-start-url,
 46.4724,-117.23495,,Point,1639846207-168,http://www.ndwt.org/ndwt/explore/site.asp?site=43,Lower Granite Lake,Snake,126,N - ID,Year round,Yes,Clarkston Natural Resources Office,(505)-751-0240,http://tinyurl.com/2f8de3,1,0,0,0,0,1,0,0,1
 46.29251,-118.809013,,Point,1639846125-131,http://www.ndwt.org/ndwt/explore/site.asp?site=80,Lake Sacajawea,Snake,15,N - WA,Year round,None,Ice Harbor Lock and Dam,(	509)-547-2048,http://tinyurl.com/2yvwrq,0,0,0,0,0,1,0,0,0
 46.025706,-118.937465,,Point,1639846070-106,http://www.ndwt.org/ndwt/explore/site.asp?site=105,Lake Wallula,Columbia,312,WA,year round,None,McNary Lock & Dam,(509)-547-4946,http://tinyurl.com/yuy23z,1,0,0,1,0,1,1,0,0
-46.6037,-117.357317,,Point,1639845887-25,http://www.ndwt.org/ndwt/explore/site.asp?site=188,Lower Granite Lake,Snake,113,,,undeveloped,,,,0,0,0,1,0,0,0,0,0
+46.6037,-117.357317,,Point,1639845887-25,http://www.ndwt.org/ndwt/explore/site.asp?site=188,Lower Granite Lake,Snake,113,North,,undeveloped,,,,0,0,0,1,0,0,0,0,0
 46.560671,-118.537673,,Point,1639846145-140,http://www.ndwt.org/ndwt/explore/site.asp?site=71,Lake West,Snake,41.6,both - WA,Year round,undeveloped,Ice Harbor Lock and Dam,,,1,0,0,1,0,0,0,0,0
 46.437588,-118.63432,,Point,1639846136-136,http://www.ndwt.org/ndwt/explore/site.asp?site=75,Lake Sacajawea,Snake,30,S -WA,Year round,Yes,Ice Harbor Lock and Dam,509-547-2048,http://tinyurl.com/2g57yo,1,0,0,1,0,1,1,0,1
-46,-117,,Point,1639845900-30,http://www.ndwt.org/ndwt/explore/site.asp?site=182,Lower Granite Lake,Snake,113,North,,undeveloped,,,,0,0,0,1,0,0,0,0,0
 46.100058,-118.918884,,Point,1639846072-107,http://www.ndwt.org/ndwt/explore/site.asp?site=104,Lake Wallula,Columbia,314,WA,,,,,,0,0,0,0,0,0,0,0,0
 46.201353,-119.03771,,Point,1639846103-121,http://www.ndwt.org/ndwt/explore/site.asp?site=90,Lake Wallula,Snake,1,N - WA / E (on Columbia),"Year round launch, park closes Oct to May",Yes,Ice Harbor Lock and Dam,(509)-545-2361,http://tinyurl.com/24v8xa,1,0,0,1,0,1,1,0,1
 45.672183,-121.8912,,Point,1639845920-38,http://www.ndwt.org/ndwt/explore/site.asp?site=173,Lake Bonneville,Columbia,150,OR,year round,Tent and RV sites,Port of Cascade Locks,541-374-8427,http://www.portofcascadelocks.org/marinepark.htm,1,0,1,1,0,1,1,1,1
@@ -80,7 +79,6 @@ latitude,longitude,altitude,geometry,﻿web-scraper-order,web-scraper-start-url,
 46.4202,-117.0696,,Point,1639846213-171,http://www.ndwt.org/ndwt/explore/site.asp?site=40,Lower Granite Lake,Snake,138,S -WA,Year round,RV only,Hells Canyon Marina,509-758-6963,http://www.hellscanyon.net/,1,0,1,0,1,1,0,1,1
 46.3696,-117.05375,,Point,1639846227-177,http://www.ndwt.org/ndwt/explore/site.asp?site=34,Lower Granite Lake,Snake,143,E - ID,Year round,undeveloped,Hells Gate State Park,(208)-799-5015,,1,0,1,1,0,1,1,0,1
 45.663,-121.04,,Point,1639845985-67,http://www.ndwt.org/ndwt/explore/site.asp?site=144,Lake Celilo,Columbia,199,WA,,,The Dalles Natural Resource Management Office,,,1,0,0,1,0,1,1,0,0
-45.635167,-121.935017,,Point,1639845915-36,http://www.ndwt.org/ndwt/explore/site.asp?site=175,Bonneville Dam,Columbia,147,WA,year round,undeveloped,US Army Corps of Engineers,541-374-4556,,1,0,0,1,1,1,0,0,1
 46.634917,-117.417067,,Point,1639846198-164,http://www.ndwt.org/ndwt/explore/site.asp?site=47,Lower Granite Lake,Snake,108,N - WA,Year round,Yes,Clarkston Natural Resources Office,(509) 751-0240,http://tinyurl.com/24x296,1,0,0,0,0,1,0,0,1
 46.057807,-118.912411,,Point,1639845854-11,http://www.ndwt.org/ndwt/explore/site.asp?site=203,Lake Wallula,Columbia,315,,year round,Tent and RV,Ice Harbor Lock & Dam,,http://tinyurl.com/3zt3ul,1,0,0,0,0,1,1,0,0
 46.680324,-117.501255,,Point,1639846185-158,http://www.ndwt.org/ndwt/explore/site.asp?site=53,Lake Bryan,Snake,102,S -WA,Year round,undeveloped,Clarkston Natural Resources Office,(505)-751-0204,,1,0,0,1,0,0,0,0,0
@@ -143,7 +141,7 @@ CLOSED UNTIL FURTHER NOTICE.",undeveloped,Clarkston Resources Office,509-843-149
 46.44683,-116.86049,,Point,1639845839-4,http://www.ndwt.org/ndwt/explore/site.asp?site=210,Clearwater,Clearwater,10,,,Yes,Idaho Fish and Game,,http://tinyurl.com/yrswl2,1,0,0,1,0,1,1,0,1
 46.44395,-116.84751,,Point,1639845843-6,http://www.ndwt.org/ndwt/explore/site.asp?site=208,Clearwater,Clearwater,10,North,year round,None,Idaho Fish and Game,(208) 334-3700,,1,0,0,1,0,0,1,0,0
 46.50956,-116.56336,,Point,1639846288-202,http://www.ndwt.org/ndwt/explore/site.asp?site=7,Clearwater,Clearwater,28,ID,year round,Yes,Idaho Department of Transportation,,http://www.nps.gov/archive/nepe/site19.htm,1,0,0,1,0,1,0,0,1
-46,-116,,Point,1639845891-27,http://www.ndwt.org/ndwt/explore/site.asp?site=186,Clearwater,Clearwater,7,North,,,Idaho Fish and Game,,http://tinyurl.com/28x8kh,0,0,0,1,0,1,1,0,0
+46.4350667,-116.9016833,,Point,1639845891-27,http://www.ndwt.org/ndwt/explore/site.asp?site=186,Clearwater,Clearwater,7,North,,,Idaho Fish and Game,,http://tinyurl.com/28x8kh,0,0,0,1,0,1,1,0,0
 45.72,-120.2,,Point,1639846020-83,http://www.ndwt.org/ndwt/explore/site.asp?site=128,Lake Umatilla,Columbia,243,OR,,Yes,Port of Arlington,(541) 454-2868,http://tinyurl.com/2y3575,1,0,0,1,0,1,0,0,1
 45.925,-119.33,,Point,1639846048-96,http://www.ndwt.org/ndwt/explore/site.asp?site=115,Lake Umatilla,Columbia,291,OR,year round,Yes,Port of Umatilla,(541) 922-3939,http://tinyurl.com/2zs4dz,1,0,0,1,0,1,1,0,0
 45.67917,-121.238766,,Point,1639845869-18,http://www.ndwt.org/ndwt/explore/site.asp?site=196,Lake Bonneville,Columbia,184,,year round,None,Washington State Parks,(509)767-1159,http://tinyurl.com/3odc8s,1,0,0,1,0,0,1,0,0
