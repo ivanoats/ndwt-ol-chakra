@@ -3,7 +3,7 @@
 An interactive map of the [Northwest Discovery Water
 Trail](https://www.wwta.org) — a 367-mile recreational boating
 route from Canoe Camp on the Clearwater River to Bonneville Dam in
-the Columbia River Gorge. Each of the 159 launch sites, campgrounds,
+the Columbia River Gorge. Each of the 157 launch sites, campgrounds,
 and day-use areas is plotted with facility info and a downloadable
 GPX waypoint.
 

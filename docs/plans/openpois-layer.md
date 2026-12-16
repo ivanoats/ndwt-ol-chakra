@@ -2,7 +2,7 @@
 
 ## Status
 
-Planning — review before implementing.
+The map uses a small selection of Overture Places. The broader OpenPOIs proposal remains under review.
 
 ## Direct Overture Places pilot (November 25, 2026)
 
@@ -14,7 +14,7 @@ frames the four destinations.
 | Extract                      | Bounding box (west, south, east, north) | All place records | Selected |
 | ---------------------------- | --------------------------------------- | ----------------: | -------: |
 | Hood River and opposite bank | -121.54, 45.69, -121.48, 45.73          |             1,610 |        4 |
-| Lewiston and Clarkston       | -117.05, 46.39, -116.96, 46.45          |             2,124 |        0 |
+| Lewiston and Clarkston       | -117.05, 46.39, -116.96, 46.45          |             2,124 |        5 |
 
 To repeat the extract, use the Overture CLI with each bounding box:
 
@@ -63,15 +63,45 @@ names the slipway and lies about 0.25 m from site 12. That measures agreement
 between records, not survey accuracy. The [mapped access road](https://www.openstreetmap.org/way/893570764)
 connects to the path. The foot router snapped site 12 within a meter.
 
-For the services layer, count the launch once and keep the old names
-searchable. Preserve existing site links and check conflicting facility
-flags before consolidating the public records.
+The map keeps site 209 at site 12's ramp coordinates. Both former names
+resolve to Steelhead Park in search, on detail pages and in map links.
+All three numeric IDs redirect to the same page. The Corps confirms
+restrooms. Only site 11 claimed ADA access, so the merged record leaves
+that field unknown and explains the uncertainty.
 
-Check Clarkston destinations from a local launch separately. A
-[trial walk between site 12 and Greenbelt Ramp](https://routing.openstreetmap.de/routed-foot/route/v1/driving/-116.983513,46.430046;-117.036083,46.41935?overview=false)
-snapped the Greenbelt endpoint about 126 m away. Verify that access point
-before quoting walking distances. The town extract also contains duplicate
-Clarkston pharmacy listings, one with a Fort Worth URL.
+## Greenbelt Ramp verification (December 16, 2026)
+
+The [Corps facility page](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Greenbelt-Ramp/)
+puts Greenbelt Ramp on the west bank at Snake mile 140 immediately north
+of the Interstate Blue Bridge. [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-117.040,46.416,-117.032,46.425&bboxSR=4326&imageSR=4326&size=640,720&format=jpg&f=image)
+shows a launch inside the breakwater there. Site 38 previously plotted in
+the river south of the bridge. Its corrected point **[-117.0382583, 46.4212321]**
+matches the [OpenStreetMap slipway](https://www.openstreetmap.org/node/2603044848)
+on the [paved access road](https://www.openstreetmap.org/way/254490201).
+The foot router now snaps within a meter, compared with about 126 m before.
+The imagery and access network support the location. No field survey was performed.
+
+## Lewiston and Clarkston services (December 16, 2026)
+
+Select one city under Nearby services to frame the launch and its places.
+Select the same city again to remove the links. Each record in
+`src/components/nearby-services.json` carries the launch slug and Overture ID.
+The Lewiston and Clarkston extract uses the same release and command as
+Hood River with `--bbox=-117.05,46.39,-116.96,46.45`.
+
+| From | Destination and operator link | Routed km | Destination snap |
+| --- | --- | ---: | ---: |
+| Steelhead Park | [Sinclair convenience store](https://stations.sinclairoil.com/id/lewiston/3110-n-and-south-hwy) | 0.32 | 5 m |
+| Steelhead Park | [Super 8](https://www.wyndhamhotels.com/super-8/lewiston-idaho/super-8-by-wyndham-lewiston/overview) | 0.42 | 7 m |
+| Greenbelt Ramp | [Tomato Bros](https://tomatobrothers.com/) | 0.34 | 12 m |
+| Greenbelt Ramp | [Albertsons](https://local.albertsons.com/wa/clarkston/400-bridge-st.html) | 0.54 | 42 m |
+| Greenbelt Ramp | [Asotin County Library](https://www.asotincountylibrary.org/locations) | 1.30 | 18 m |
+
+These are approximate routed-foot distances to the nearest mapped network
+points. The Albertsons route ends about 42 m from its listed point. Check crossings and access locally. The layer links to
+operators and does not provide directions. We checked operator addresses
+and kept one listing per destination. This avoids duplicate fuel and
+lodging records and a Clarkston pharmacy listing with a Fort Worth URL.
 
 ## What is OpenPOIs?
 
@@ -183,7 +213,7 @@ bounding box (degrees):
   (covers Snake / Clearwater / Columbia corridor with ~30–60 km buffer)
 ```
 
-Derived from the actual extent of the 159 sites in
+Derived from the original extent of the 159 sites in
 `public/data/ndwt.geojson` (lon: -121.97 to -116.00, lat: 45.60
 to 46.70) plus a buffer to surface POIs in adjacent river towns
 that paddlers route through for resupply. **Verify against the

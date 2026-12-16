@@ -9,6 +9,7 @@
 
 import type { Facility } from './facility';
 import type { Site } from './site';
+import { aliasesFor } from './site-aliases';
 
 export type SiteSortMode = 'river-mile' | 'alpha';
 
@@ -31,7 +32,13 @@ export const makeEmptyFilter = (): SiteFilter => ({
 
 const matchesQuery = (site: Site, query: string): boolean => {
   if (query === '') return true;
-  return site.name.toLowerCase().includes(query.toLowerCase());
+  const term = query.toLowerCase();
+  return (
+    site.name.toLowerCase().includes(term) ||
+    aliasesFor(site.slug).some((alias) =>
+      alias.name.toLowerCase().includes(term)
+    )
+  );
 };
 
 const matchesRiver = (site: Site, river: string | null): boolean =>

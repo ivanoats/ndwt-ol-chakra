@@ -6,10 +6,11 @@ import { css } from 'styled-system/css';
 
 import { useTileHealth } from '../store/tile-health';
 
+import { SERVICE_AREAS, type ServiceArea } from './nearby-services';
 import { classify, type HealthStatus } from './tile-health-tracker';
 
 export type BaseMapId = (typeof BASE_MAPS)[number]['id'];
-export type OverlayId = 'openseamap' | 'hiking' | 'services';
+export type OverlayId = 'openseamap' | 'hiking' | ServiceArea['id'];
 
 interface LayerSwitcherProps {
   readonly activeBaseMap: BaseMapId;
@@ -77,7 +78,9 @@ const dropdownClass = css({
   borderWidth: '1px',
   borderColor: 'border.subtle',
   padding: '3',
-  minWidth: '160px',
+  width: 'min(240px, calc(100vw - 24px))',
+  maxHeight: 'calc(100dvh - 205px)',
+  overflowY: 'auto',
   display: 'flex',
   flexDirection: 'column',
   gap: '2',
@@ -277,15 +280,20 @@ export default function LayerSwitcher({
               </button>
             );
           })}
-          <button
-            type="button"
-            aria-pressed={activeOverlays.has('services')}
-            onClick={() => onOverlayToggle('services')}
-            className={layerBtnClass(activeOverlays.has('services'))}
-          >
-            Nearby services (Hood River)
-          </button>
-          {activeOverlays.has('services') && (
+          <p className={sectionLabelClass}>Nearby services</p>
+          {SERVICE_AREAS.map(({ id, city }) => (
+            <button
+              key={id}
+              type="button"
+              aria-label={`Nearby services (${city})`}
+              aria-pressed={activeOverlays.has(id)}
+              onClick={() => onOverlayToggle(id)}
+              className={layerBtnClass(activeOverlays.has(id))}
+            >
+              {city}
+            </button>
+          ))}
+          {SERVICE_AREAS.some(({ id }) => activeOverlays.has(id)) && (
             <small>
               Zoom in for service links. Data: Overture Maps and Meta.
             </small>

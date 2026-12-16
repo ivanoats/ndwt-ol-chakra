@@ -3,9 +3,18 @@ import Overlay from 'ol/Overlay';
 import { fromLonLat } from 'ol/proj';
 import { css } from 'styled-system/css';
 
-import data from './hood-river-services.json';
+import data from './nearby-services.json';
 
-export const services = data.features;
+export const SERVICE_AREAS = [
+  { id: 'services', city: 'Hood River', launch: 'hood-river-marina' },
+  { id: 'lewiston', city: 'Lewiston', launch: 'steelhead-park' },
+  { id: 'clarkston', city: 'Clarkston', launch: 'greenbelt-ramp' },
+] as const;
+
+export type ServiceArea = (typeof SERVICE_AREAS)[number];
+
+export const servicesFor = (launch: ServiceArea['launch']) =>
+  data.features.filter(({ properties }) => properties.launch === launch);
 
 const linkClass = css({
   display: 'block',
@@ -23,8 +32,11 @@ const linkClass = css({
 
 type ServiceMap = Pick<Map, 'getView' | 'addOverlay' | 'removeOverlay'>;
 
-export function addServiceMarkers(map: ServiceMap) {
-  const markers = services.map(({ geometry, properties }) => {
+export function addServiceMarkers(
+  map: ServiceMap,
+  launch: ServiceArea['launch']
+) {
+  const markers = servicesFor(launch).map(({ geometry, properties }) => {
     const link = document.createElement('a');
     link.href = properties.website;
     link.textContent = properties.category;
@@ -33,7 +45,12 @@ export function addServiceMarkers(map: ServiceMap) {
     link.className = linkClass;
     const marker = new Overlay({
       element: link,
-      positioning: 'bottom-center',
+      // Keep the southern label below its point in close pairs.
+      positioning:
+        properties.category === 'Restaurant' ||
+        (launch === 'steelhead-park' && properties.category === 'Lodging')
+          ? 'top-center'
+          : 'bottom-center',
       position: fromLonLat(geometry.coordinates),
     });
     map.addOverlay(marker);

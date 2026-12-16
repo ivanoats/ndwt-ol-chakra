@@ -20,13 +20,17 @@ import type { Site } from '../domain';
 import type { LayerKey } from '../store/tile-health';
 import { useTileHealth } from '../store/tile-health';
 
-import { addServiceMarkers, services } from './hood-river-services';
 import LayerSwitcher, {
   BASE_MAPS,
   type BaseMapId,
   type OverlayId,
 } from './LayerSwitcher';
 import { makeHandleClick, makeHandlePointerMove } from './map-handlers';
+import {
+  addServiceMarkers,
+  SERVICE_AREAS,
+  servicesFor,
+} from './nearby-services';
 import { NOAAChartSource } from './noaa-chart-source';
 import OfflineIndicator from './OfflineIndicator';
 import TileHealthBanner from './TileHealthBanner';
@@ -288,26 +292,31 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
     hiking?.setVisible(activeOverlays.has('hiking'));
   }, [activeOverlays]);
 
-  const showServices = activeOverlays.has('services');
+  const area = SERVICE_AREAS.find(({ id }) => activeOverlays.has(id));
   useEffect(() => {
-    if (showServices && mapRef.current)
-      return addServiceMarkers(mapRef.current);
+    if (area && mapRef.current)
+      return addServiceMarkers(mapRef.current, area.launch);
     return undefined;
-  }, [showServices, sites, getSite]);
+  }, [area, sites, getSite]);
 
   const handleOverlayToggle = (id: OverlayId) => {
-    if (id === 'services' && !showServices) {
-      mapRef.current
-        ?.getView()
-        .fit(
-          boundingExtent(
-            services.map((f) => fromLonLat(f.geometry.coordinates))
-          ),
-          { padding: [60, 45, 60, 45], maxZoom: 15 }
-        );
+    const selected = SERVICE_AREAS.find((item) => item.id === id);
+    if (selected && selected !== area) {
+      const points = servicesFor(selected.launch).map((f) =>
+        fromLonLat(f.geometry.coordinates)
+      );
+      const origin = sites.find(
+        (site) => site.slug === selected.launch
+      )?.coordinates;
+      if (origin) points.push(fromLonLat([origin.longitude, origin.latitude]));
+      mapRef.current?.getView().fit(boundingExtent(points), {
+        padding: [60, 50, 60, 50],
+        maxZoom: 17,
+      });
     }
     setActiveOverlays((prev) => {
       const next = new Set(prev);
+      if (selected && area && selected !== area) next.delete(area.id);
       if (next.has(id)) {
         next.delete(id);
       } else {

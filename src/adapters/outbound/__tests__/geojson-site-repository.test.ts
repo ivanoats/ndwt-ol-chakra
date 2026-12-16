@@ -3,6 +3,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { filterSites, makeEmptyFilter } from '../../../domain';
+import { canonicalSlug } from '../../../domain/site-aliases';
+import { buildRedirects } from '../../../lib/legacy-redirects';
 import { __test, GeoJsonSiteRepository } from '../geojson-site-repository';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -29,6 +32,38 @@ const stubFetchOk = (): ReturnType<typeof vi.fn> => {
 };
 
 describe('GeoJsonSiteRepository.list()', () => {
+  it('maps all three names and URLs to Steelhead Park', async () => {
+    stubFetchOk();
+    const sites = await new GeoJsonSiteRepository('/data/ndwt.geojson').list();
+    const launch = sites.find((site) => site.slug === 'steelhead-park');
+    expect(launch?.coordinates).toEqual({
+      longitude: -116.983513,
+      latitude: 46.430046,
+    });
+    expect(launch?.riverMile).toBe(3.1);
+    for (const query of [
+      'Steelhead Park',
+      'North Lewiston Ramp',
+      'clearwater ramp',
+    ]) {
+      expect(filterSites(sites, { ...makeEmptyFilter(), query })).toEqual([
+        launch,
+      ]);
+      expect(canonicalSlug(query.toLowerCase().replaceAll(' ', '-'))).toBe(
+        'steelhead-park'
+      );
+    }
+    const redirects = buildRedirects(sites);
+    for (const id of [11, 12, 209]) {
+      expect(redirects).toContain(
+        `/sites/legacy/${id}/  /sites/steelhead-park/  301`
+      );
+    }
+    expect(sites.find((s) => s.slug === 'greenbelt-ramp')?.coordinates).toEqual(
+      { longitude: -117.0382583, latitude: 46.4212321 }
+    );
+  });
+
   it('parses every feature in the real dataset', async () => {
     stubFetchOk();
     const repo = new GeoJsonSiteRepository('/data/ndwt.geojson');

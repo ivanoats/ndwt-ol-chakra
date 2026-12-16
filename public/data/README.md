@@ -67,6 +67,15 @@ directly. The application code that wraps it is MIT-licensed (see
 [`/LICENSE`](../../LICENSE)); the trail content remains the
 property of WWTA and its predecessors.
 
+### Launch corrections (December 2026)
+
+Steelhead Park (209) includes North Lewiston Ramp (11) and Clearwater
+Ramp (12). The map uses the coordinates from 12. ADA access is unknown
+because the historic records disagree. Greenbelt Ramp (38) uses the
+[OpenStreetMap slipway](https://www.openstreetmap.org/node/2603044848)
+© OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+The CSV mirror contains the same corrections.
+
 ## Re-generating `ndwt.geojson` from ndwt.org
 
 Future updates are expected to come from WWTA's

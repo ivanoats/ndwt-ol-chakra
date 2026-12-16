@@ -494,3 +494,39 @@ async function recenterOnFirstMarker(page: Page): Promise<void> {
       })
   );
 }
+
+test('switches nearby services on a phone without leaving stale links', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Toggle layer switcher' });
+  for (const [city, labels] of [
+    ['Lewiston', ['Snacks: Sinclair', 'Lodging: Super 8']],
+    [
+      'Clarkston',
+      [
+        'Groceries: Albertsons',
+        'Restaurant: Tomato Bros',
+        'Library: Asotin County Library',
+      ],
+    ],
+  ] as const) {
+    await menu.click();
+    const toggle = page.getByRole('button', {
+      name: `Nearby services (${city})`,
+    });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await menu.click();
+    await expect(page.locator('#map a[aria-label][title]')).toHaveCount(
+      labels.length
+    );
+    for (const label of labels) {
+      const link = page.getByRole('link', { name: label });
+      // Chromium rounds fractional map transforms slightly below 1.
+      await expect(link).toBeInViewport({ ratio: 0.999 });
+      await link.click({ trial: true, timeout: 3000 });
+    }
+  }
+});

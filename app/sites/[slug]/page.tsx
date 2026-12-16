@@ -5,6 +5,7 @@ import { css } from 'styled-system/css';
 import { loadSites } from '@/adapters/inbound/next/load-sites';
 import { SiteBody, SiteHeading } from '@/components/panels/SiteDetails';
 import { Link } from '@/components/ui/link';
+import { aliasesFor, canonicalSlug } from '@/domain/site-aliases';
 import { pageMetadata } from '@/lib/page-metadata';
 import { sitePath } from '@/lib/site-routes';
 
@@ -18,7 +19,10 @@ interface PageProps {
 
 export async function generateStaticParams(): Promise<RouteParams[]> {
   const sites = await loadSites();
-  return sites.map((site) => ({ slug: site.slug }));
+  return sites.flatMap(({ slug }) => [
+    { slug },
+    ...aliasesFor(slug).map((alias) => ({ slug: alias.slug })),
+  ]);
 }
 
 export async function generateMetadata({
@@ -26,7 +30,8 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const sites = await loadSites();
-  const site = sites.find((s) => s.slug === slug);
+  const target = canonicalSlug(slug);
+  const site = sites.find((s) => s.slug === target);
   if (site === undefined) return {};
   const segmentSuffix =
     site.riverSegment !== '' ? ` — ${site.riverSegment}` : '';
@@ -70,7 +75,8 @@ const mapLinkStyle = css({
 export default async function SitePage({ params }: PageProps) {
   const { slug } = await params;
   const sites = await loadSites();
-  const site = sites.find((s) => s.slug === slug);
+  const target = canonicalSlug(slug);
+  const site = sites.find((s) => s.slug === target);
   if (site === undefined) notFound();
 
   return (

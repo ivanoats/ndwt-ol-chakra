@@ -171,7 +171,7 @@ describe('<LayerSwitcher />', () => {
       screen.getByRole('button', { name: /Hiking Trails/ })
     ).toHaveAttribute('aria-pressed', 'false');
     expect(
-      screen.getByRole('button', { name: /Nearby services/ })
+      screen.getByRole('button', { name: 'Nearby services (Hood River)' })
     ).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText(/Overture Maps/)).toBeInTheDocument();
   });
@@ -192,7 +192,9 @@ describe('<LayerSwitcher />', () => {
     fireEvent.click(screen.getByRole('button', { name: /Hiking Trails/ }));
 
     expect(onOverlayToggle).toHaveBeenCalledWith('hiking' satisfies OverlayId);
-    fireEvent.click(screen.getByRole('button', { name: /Nearby services/ }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Nearby services (Hood River)' })
+    );
     expect(onOverlayToggle).toHaveBeenLastCalledWith('services');
   });
 
