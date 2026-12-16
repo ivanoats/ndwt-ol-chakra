@@ -1,0 +1,70 @@
+{
+  "type": "FeatureCollection",
+  "release": "2026-11-18.0",
+  "features": [
+    {
+      "id": "7e06dbb3-0cdd-48c2-9a01-03c29935b97c",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-121.49882785, 45.71187239]
+      },
+      "properties": {
+        "name": "Best Western Plus Hood River Inn",
+        "category": "Lodging",
+        "website": "https://hoodriverinn.com/",
+        "address": "1108 E Marina Way",
+        "sources": ["Overture", "Overture-signals", "meta"],
+        "licenses": ["CDLA-Permissive-2.0"]
+      }
+    },
+    {
+      "id": "e744d0ac-e82a-4870-95c4-20eac65b4917",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-121.50671116, 45.71123764]
+      },
+      "properties": {
+        "name": "The History Museum of Hood River County",
+        "category": "Museum",
+        "website": "https://www.hoodriverhistorymuseum.org/plan-your-visit/",
+        "address": "300 E Port Marina Dr",
+        "sources": ["Overture", "Overture-signals", "meta"],
+        "licenses": ["CDLA-Permissive-2.0"]
+      }
+    },
+    {
+      "id": "852ffb18-5c10-4984-8ded-8d1008770e88",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-121.51006825, 45.70850249]
+      },
+      "properties": {
+        "name": "Big Winds",
+        "category": "Paddling gear",
+        "website": "https://bigwinds.com/contact-us/",
+        "address": "207 Front St",
+        "sources": ["Overture", "Overture-signals", "meta"],
+        "licenses": ["CDLA-Permissive-2.0"]
+      }
+    },
+    {
+      "id": "902df567-fd1d-48df-bf21-d5783751387b",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-121.53494168, 45.7088644]
+      },
+      "properties": {
+        "name": "Safeway",
+        "category": "Groceries",
+        "website": "https://local.safeway.com/safeway/or/hood-river/2249-cascade-ave.html",
+        "address": "2249 Cascade Ave",
+        "sources": ["Overture", "Overture-signals", "meta"],
+        "licenses": ["CDLA-Permissive-2.0"]
+      }
+    }
+  ]
+}

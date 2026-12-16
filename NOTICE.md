@@ -59,3 +59,11 @@ Attribution is rendered in the bottom-right of the map.
 Open an issue at
 [github.com/ivanoats/ndwt-ol-chakra](https://github.com/ivanoats/ndwt-ol-chakra)
 or contact WWTA directly via [wwta.org](https://www.wwta.org).
+
+## Hood River services pilot
+
+The four place records in `src/components/hood-river-services.json`
+use Overture Maps Places release 2026-11-18.0. Each record lists its
+contributing datasets and license. The data is distributed under the
+[Community Data License Agreement, Permissive 2.0](https://cdla.dev/permissive-2-0/).
+Operator websites were checked on November 25, 2026.

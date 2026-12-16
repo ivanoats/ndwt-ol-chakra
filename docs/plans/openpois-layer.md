@@ -4,6 +4,48 @@
 
 Planning — review before implementing.
 
+## Direct Overture Places pilot (November 25, 2026)
+
+The optional Hood River services overlay uses four operator-checked records
+from release `2026-11-18.0`. The broader OpenPOIs layer below remains a proposal.
+OpenLayers displays the pilot markers at zoom 13 and above. Enabling the overlay
+frames the four destinations.
+
+| Extract                      | Bounding box (west, south, east, north) | All place records | Selected |
+| ---------------------------- | --------------------------------------- | ----------------: | -------: |
+| Hood River and opposite bank | -121.54, 45.69, -121.48, 45.73          |             1,610 |        4 |
+| Lewiston and Clarkston       | -117.05, 46.39, -116.96, 46.45          |             2,124 |        0 |
+
+To repeat the extract, use the Overture CLI with each bounding box:
+
+```sh
+overturemaps download --release 2026-11-18.0 --type=place \
+  --bbox=-121.54,45.69,-121.48,45.73 -f geojson -o hood-river.geojson
+```
+
+Screen the current taxonomy for paddler services and retain reviewed GERS IDs.
+The shipped sample preserves the record IDs and source licenses. Operator links
+replace two video URLs. White Salmon listings across the Columbia were excluded.
+
+| Operator-checked destination        | Approximate pedestrian route from Hood River Marina |
+| ----------------------------------- | --------------------------------------------------: |
+| History Museum of Hood River County |                                             0.09 km |
+| Best Western Plus Hood River Inn    |                                             0.80 km |
+| Big Winds                           |                                             1.04 km |
+| Safeway                             |                                             2.71 km |
+
+Distances come from the OSM-based routing.openstreetmap.de routed-foot service,
+from the NDWT point to each place point. Endpoint snaps were within 24 m.
+These estimates describe mapped routes and have not been field-checked.
+
+The North Lewiston Ramp record has whole-degree coordinates (-116, 46).
+Its description gives Clearwater mile 3.5. USACE places Clearwater Park
+at mile 2, so it does not establish a match. Hold landing-specific results
+until WWTA or the site manager confirms the coordinates. The town extract also
+shows duplicate pharmacy records in Clarkston, one with a Fort Worth URL.
+
+[USACE Clearwater Park](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Clearwater-Park/)
+
 ## What is OpenPOIs?
 
 [OpenPOIs](https://github.com/henryspatialanalysis/OpenPOIs) is a

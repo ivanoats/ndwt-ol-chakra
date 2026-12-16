@@ -154,7 +154,7 @@ describe('<LayerSwitcher />', () => {
     render(
       <LayerSwitcher
         activeBaseMap="osm"
-        activeOverlays={DEFAULT_OVERLAYS}
+        activeOverlays={new Set<OverlayId>(['openseamap', 'services'])}
         onBaseMapChange={vi.fn()}
         onOverlayToggle={vi.fn()}
       />
@@ -170,6 +170,10 @@ describe('<LayerSwitcher />', () => {
     expect(
       screen.getByRole('button', { name: /Hiking Trails/ })
     ).toHaveAttribute('aria-pressed', 'false');
+    expect(
+      screen.getByRole('button', { name: /Nearby services/ })
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/Overture Maps/)).toBeInTheDocument();
   });
 
   it('calls onOverlayToggle when an overlay button is clicked', () => {
@@ -188,6 +192,8 @@ describe('<LayerSwitcher />', () => {
     fireEvent.click(screen.getByRole('button', { name: /Hiking Trails/ }));
 
     expect(onOverlayToggle).toHaveBeenCalledWith('hiking' satisfies OverlayId);
+    fireEvent.click(screen.getByRole('button', { name: /Nearby services/ }));
+    expect(onOverlayToggle).toHaveBeenLastCalledWith('services');
   });
 
   it('closes the panel when the toggle button is clicked again', () => {
