@@ -2,7 +2,7 @@
 
 ## Status
 
-Planning — review before implementing.
+The map uses a small selection of Overture Places. The broader OpenPOIs proposal remains under review.
 
 ## Direct Overture Places pilot (November 25, 2026)
 
@@ -14,7 +14,7 @@ frames the four destinations.
 | Extract                      | Bounding box (west, south, east, north) | All place records | Selected |
 | ---------------------------- | --------------------------------------- | ----------------: | -------: |
 | Hood River and opposite bank | -121.54, 45.69, -121.48, 45.73          |             1,610 |        4 |
-| Lewiston and Clarkston       | -117.05, 46.39, -116.96, 46.45          |             2,124 |        0 |
+| Lewiston and Clarkston       | -117.05, 46.39, -116.96, 46.45          |             2,124 |        5 |
 
 To repeat the extract, use the Overture CLI with each bounding box:
 
@@ -38,13 +38,70 @@ Distances come from the OSM-based routing.openstreetmap.de routed-foot service,
 from the NDWT point to each place point. Endpoint snaps were within 24 m.
 These estimates describe mapped routes and have not been field-checked.
 
-The North Lewiston Ramp record has whole-degree coordinates (-116, 46).
-Its description gives Clearwater mile 3.5. USACE places Clearwater Park
-at mile 2, so it does not establish a match. Hold landing-specific results
-until WWTA or the site manager confirms the coordinates. The town extract also
-shows duplicate pharmacy records in Clarkston, one with a Fort Worth URL.
+## North Lewiston Ramp verification (December 16, 2026)
 
-[USACE Clearwater Park](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Clearwater-Park/)
+Use the existing Clearwater Ramp point **[-116.983513, 46.430046]** (GeoJSON
+longitude, latitude) as the walking origin for **Steelhead Park Boat Ramp**.
+This is a map-based identification. No field survey was performed.
+
+The [USACE Lower Granite master plan, printed page 90](https://www.nww.usace.army.mil/Portals/28/181003_revised_LGMP_main.pdf#page=90)
+identifies North Lewiston Ramp and Clearwater Ramp as former names of
+Steelhead Park on the north bank at Clearwater river mile 3.1. The Corps
+lists Nez Perce County as manager. [Clearwater Park](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Clearwater-Park/)
+is a separate site at mile 2.
+
+| Legacy NDWT site       | Recorded mile | Evidence in the trail data                                     |
+| ---------------------- | ------------: | -------------------------------------------------------------- |
+| 11 North Lewiston Ramp |           3.5 | Whole-degree point about 89.5 km from the ramp                 |
+| 12 Clearwater Ramp     |             3 | Point at the ramp between the docks                            |
+| 209 Steelhead Park     |             4 | About 17 m west of site 12. Notes refer to North Lewiston Ramp |
+
+[Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-116.9852,46.4291,-116.9818,46.4314&bboxSR=4326&imageSR=4326&size=800,540&format=jpg&f=image)
+shows the ramp at the east end of the parking area.
+[OpenStreetMap node 8304758834](https://www.openstreetmap.org/node/8304758834)
+names the slipway and lies about 0.25 m from site 12. That measures agreement
+between records, not survey accuracy. The [mapped access road](https://www.openstreetmap.org/way/893570764)
+connects to the path. The foot router snapped site 12 within a meter.
+
+The map keeps site 209 at site 12's ramp coordinates. Both former names
+resolve to Steelhead Park in search, on detail pages and in map links.
+All three numeric IDs redirect to the same page. The Corps confirms
+restrooms. Only site 11 claimed ADA access, so the merged record leaves
+that field unknown and explains the uncertainty.
+
+## Greenbelt Ramp verification (December 16, 2026)
+
+The [Corps facility page](https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Greenbelt-Ramp/)
+puts Greenbelt Ramp on the west bank at Snake mile 140 immediately north
+of the Interstate Blue Bridge. [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-117.040,46.416,-117.032,46.425&bboxSR=4326&imageSR=4326&size=640,720&format=jpg&f=image)
+shows a launch inside the breakwater there. Site 38 previously plotted in
+the river south of the bridge. Its corrected point **[-117.0382583, 46.4212321]**
+matches the [OpenStreetMap slipway](https://www.openstreetmap.org/node/2603044848)
+on the [paved access road](https://www.openstreetmap.org/way/254490201).
+The foot router now snaps within a meter, compared with about 126 m before.
+The imagery and access network support the location. No field survey was performed.
+
+## Lewiston and Clarkston services (December 16, 2026)
+
+Select one city under Nearby services to frame the launch and its places.
+Select the same city again to remove the links. Each record in
+`src/components/nearby-services.json` carries the launch slug and Overture ID.
+The Lewiston and Clarkston extract uses the same release and command as
+Hood River with `--bbox=-117.05,46.39,-116.96,46.45`.
+
+| From           | Destination and operator link                                                                        | Routed km | Destination snap |
+| -------------- | ---------------------------------------------------------------------------------------------------- | --------: | ---------------: |
+| Steelhead Park | [Sinclair convenience store](https://stations.sinclairoil.com/id/lewiston/3110-n-and-south-hwy)      |      0.32 |              5 m |
+| Steelhead Park | [Super 8](https://www.wyndhamhotels.com/super-8/lewiston-idaho/super-8-by-wyndham-lewiston/overview) |      0.42 |              7 m |
+| Greenbelt Ramp | [Tomato Bros](https://tomatobrothers.com/)                                                           |      0.34 |             12 m |
+| Greenbelt Ramp | [Albertsons](https://local.albertsons.com/wa/clarkston/400-bridge-st.html)                           |      0.54 |             42 m |
+| Greenbelt Ramp | [Asotin County Library](https://www.asotincountylibrary.org/locations)                               |      1.30 |             18 m |
+
+These are approximate routed-foot distances to the nearest mapped network
+points. The Albertsons route ends about 42 m from its listed point. Check crossings and access locally. The layer links to
+operators and does not provide directions. We checked operator addresses
+and kept one listing per destination. This avoids duplicate fuel and
+lodging records and a Clarkston pharmacy listing with a Fort Worth URL.
 
 ## What is OpenPOIs?
 
@@ -156,7 +213,7 @@ bounding box (degrees):
   (covers Snake / Clearwater / Columbia corridor with ~30–60 km buffer)
 ```
 
-Derived from the actual extent of the 159 sites in
+Derived from the original extent of the 159 sites in
 `public/data/ndwt.geojson` (lon: -121.97 to -116.00, lat: 45.60
 to 46.70) plus a buffer to surface POIs in adjacent river towns
 that paddlers route through for resupply. **Verify against the

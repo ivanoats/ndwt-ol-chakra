@@ -15,6 +15,8 @@
 // Both are 301s. Search engines follow short chains fine, and an
 // unknown id falls through to the site index instead of a 404.
 
+import { aliasesFor } from '../domain/site-aliases';
+
 import { allStaticRoutes, EDITORIAL_SECTIONS, sitePath } from './site-routes';
 
 export interface LegacySite {
@@ -60,6 +62,11 @@ export const buildRedirects = (sites: readonly LegacySite[]): string => {
 
   const seen = new Set<string>();
   for (const site of sites) {
+    for (const alias of aliasesFor(site.slug)) {
+      lines.push(
+        rule(`${LEGACY_SITE_HOP}/${alias.legacyId}/`, sitePath(site.slug))
+      );
+    }
     if (site.sourceUrl === undefined) continue;
     const id = legacySiteId(site.sourceUrl);
     if (id === undefined || seen.has(id)) continue;

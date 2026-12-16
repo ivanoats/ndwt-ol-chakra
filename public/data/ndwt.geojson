@@ -1388,7 +1388,7 @@
         "camping": "None",
         "contact": "Clarkston Natural Resources Office",
         "phone": "(509) 751-0240",
-        "website": "http://tinyurl.com/yu9rmu",
+        "website": "https://www.nww.usace.army.mil/Locations/District-Locks-and-Dams/Lower-Granite-Lock-and-Dam/Greenbelt-Ramp/",
         "restrooms-src": "1",
         "potableWater-src": "1",
         "marineDumpStation-src": "0",
@@ -1406,8 +1406,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.036083,
-          46.41935
+          -117.0382583,
+          46.4212321
         ]
       }
     },
@@ -2574,41 +2574,6 @@
         "coordinates": [
           -121.404367,
           45.682
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "web-scraper-order": "1639846279-198",
-        "web-scraper-start-url": "http://www.ndwt.org/ndwt/explore/site.asp?site=11",
-        "riverSegment": "Clearwater",
-        "riverName": "Clearwater",
-        "riverMile": "3.5",
-        "bank": "N - ID",
-        "season": "Year round",
-        "camping": "None",
-        "contact": "Clarkston Resources Office",
-        "phone": "",
-        "website": "http://tinyurl.com/4dtvl6",
-        "restrooms-src": "1",
-        "potableWater-src": "0",
-        "marineDumpStation-src": "0",
-        "dayUseOnly-src": "1",
-        "picnicShelters-src": "0",
-        "boatRamp-src": "1",
-        "handCarried-src": "1",
-        "marina-src": "0",
-        "adaAccess-src": "1",
-        "name": "North Lewiston Ramp",
-        "state": "ID",
-        "county": "Nez Perce"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -116,
-          46
         ]
       }
     },
@@ -4386,13 +4351,13 @@
       "properties": {
         "web-scraper-order": "1639845841-5",
         "web-scraper-start-url": "http://www.ndwt.org/ndwt/explore/site.asp?site=209",
-        "riverSegment": "",
+        "riverSegment": "Lower Granite Lake",
         "riverName": "Clearwater",
-        "riverMile": "4",
+        "riverMile": "3.1",
         "bank": "North",
         "season": "",
         "camping": "None",
-        "contact": "",
+        "contact": "Nez Perce County",
         "phone": "",
         "website": "",
         "restrooms-src": "1",
@@ -4403,17 +4368,16 @@
         "boatRamp-src": "1",
         "handCarried-src": "1",
         "marina-src": "0",
-        "adaAccess-src": "0",
         "name": "Steelhead Park",
         "state": "ID",
-        "county": "Nez Perce/Clearwater",
-        "notes": "Also see: North Lewiston Ramp"
+        "county": "Nez Perce",
+        "notes": "Also known as North Lewiston Ramp and Clearwater Ramp. Two launch lanes and courtesy docks. Accessible facilities have not been verified."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -116.98374,
-          46.43003
+          -116.983513,
+          46.430046
         ]
       }
     },
@@ -5193,41 +5157,6 @@
         "coordinates": [
           -119.33,
           45.925
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "web-scraper-order": "1639846277-197",
-        "web-scraper-start-url": "http://www.ndwt.org/ndwt/explore/site.asp?site=12",
-        "riverSegment": "Lower Granite Lake",
-        "riverName": "Clearwater",
-        "riverMile": "3",
-        "bank": "ID",
-        "season": "",
-        "camping": "",
-        "contact": "",
-        "phone": "",
-        "website": "",
-        "restrooms-src": "0",
-        "potableWater-src": "0",
-        "marineDumpStation-src": "0",
-        "dayUseOnly-src": "0",
-        "picnicShelters-src": "0",
-        "boatRamp-src": "1",
-        "handCarried-src": "1",
-        "marina-src": "0",
-        "adaAccess-src": "0",
-        "name": "Clearwater Ramp",
-        "state": "ID",
-        "county": "Nez Perce"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -116.983513,
-          46.430046
         ]
       }
     },

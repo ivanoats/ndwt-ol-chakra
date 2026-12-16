@@ -41,11 +41,11 @@ only to the code that wraps it.
 
 ## Spatial dataset
 
-`public/data/ndwt.geojson` and `public/data/sites.csv` are the
-original GeoJSON dataset (~150 launch sites with facility flags
-and coordinates). They were captured from ndwt.org during
-Phases 1–3 of the rebuild and are republished here under the
-same WWTA permission.
+`public/data/ndwt.geojson` and `public/data/sites.csv` are based on the
+trail dataset captured from ndwt.org and republished with WWTA permission.
+The Greenbelt Ramp location uses [OpenStreetMap contributors' slipway data](https://www.openstreetmap.org/node/2603044848)
+under the [ODbL](https://www.openstreetmap.org/copyright). See the
+[launch verification notes](docs/plans/openpois-layer.md) for sources and changes.
 
 ## Map basemap
 
@@ -60,10 +60,11 @@ Open an issue at
 [github.com/ivanoats/ndwt-ol-chakra](https://github.com/ivanoats/ndwt-ol-chakra)
 or contact WWTA directly via [wwta.org](https://www.wwta.org).
 
-## Hood River services pilot
+## Nearby services
 
-The four place records in `src/components/hood-river-services.json`
+The nine place records in `src/components/nearby-services.json`
 use Overture Maps Places release 2026-11-18.0. Each record lists its
 contributing datasets and license. The data is distributed under the
 [Community Data License Agreement, Permissive 2.0](https://cdla.dev/permissive-2-0/).
-Operator websites were checked on November 25, 2026.
+Operator websites were checked on November 25, 2026 for Hood River and
+December 16, 2026 for Lewiston and Clarkston.

@@ -6,6 +6,7 @@ import { css } from 'styled-system/css';
 
 import { createComposition } from '../composition-root';
 import type { Site } from '../domain';
+import { canonicalSlug } from '../domain/site-aliases';
 import { registerServiceWorker } from '../lib/register-service-worker';
 import { useSelectedSite } from '../store/selected-site';
 
@@ -44,7 +45,8 @@ const useSiteUrlSync = (sites: readonly Site[]) => {
       SITE_QUERY_KEY
     );
     if (slug === null || slug === '') return;
-    const site = sites.find((s) => s.slug === slug);
+    const target = canonicalSlug(slug);
+    const site = sites.find((s) => s.slug === target);
     if (site !== undefined) useSelectedSite.getState().select(site);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- deep-link is one-shot
   }, []);

@@ -13,7 +13,7 @@ const GEOJSON_PATH = ['public', 'data', 'ndwt.geojson'] as const;
 
 // Module-level dedupe across all build-time callers. App Router
 // invokes this loader from `generateStaticParams`, `generateMetadata`
-// (159 times), and the page renderer (159 times) — without a cache
+// and the page renderer for each site — without a cache
 // that's ~320 fs reads + JSON.parse passes for one `next build`.
 // Caching the parsed Site[] keeps the build under a second instead.
 let cache: Promise<readonly Site[]> | null = null;

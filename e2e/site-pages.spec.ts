@@ -63,3 +63,24 @@ test.describe('Per-site canonical URLs (Phase 9)', () => {
     ).toBeVisible();
   });
 });
+
+for (const alias of ['north-lewiston-ramp', 'clearwater-ramp']) {
+  test(`preserves the ${alias} page and map link`, async ({ page }) => {
+    await page.goto(`/sites/${alias}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Steelhead Park'
+    );
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      /\/sites\/steelhead-park\/$/
+    );
+    await expect(
+      page.getByRole('link', { name: /View on map/ })
+    ).toHaveAttribute('href', '/?site=steelhead-park');
+    await page.goto(`/?site=${alias}`);
+    await expect(page.getByTestId('site-info-panel')).toContainText(
+      'Steelhead Park'
+    );
+    await expect(page).toHaveURL(/site=steelhead-park$/);
+  });
+}
