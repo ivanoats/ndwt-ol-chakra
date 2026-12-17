@@ -32,6 +32,7 @@
     "typecheck": "panda codegen --silent && tsc --noEmit && tsc --noEmit -p tsconfig.e2e.json",
     "test": "panda codegen --silent && vitest run --coverage",
     "test:watch": "vitest",
+    "reconcile:sites": "python3 -B scripts/reconcile_sites.py",
     "scrape:sites": "node --experimental-strip-types scripts/scrape-ndwt-sites.ts",
     "prepare": "husky"
   },

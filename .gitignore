@@ -41,3 +41,14 @@ wwta-galleries.json
 # these from Cloudflare R2 via NEXT_PUBLIC_NOAA_CHARTS_URL — nothing
 # in this directory ships through Netlify.
 /public/data/charts/
+
+# Private site reconciliation (normally stored outside the checkout)
+.sf/
+.sfdx/
+ndwt-reconciliation/
+ndwt-review-*/
+ndwt-private-*
+NDWT-current-*.csv
+NDWT-current-*.html
+NDWT-gaps-*.csv
+sf-current.json
