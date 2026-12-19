@@ -13,6 +13,8 @@ GPX waypoint.
 [![Reliability](https://sonarcloud.io/api/project_badges/measure?project=ivanoats_ndwt-ol-chakra&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=ivanoats_ndwt-ol-chakra)
 [![DeepSource](https://app.deepsource.com/gh/ivanoats/ndwt-ol-chakra.svg/?label=active+issues&show_trend=true)](https://app.deepsource.com/gh/ivanoats/ndwt-ol-chakra/)
 
+Authorized mapping volunteers can [compare site records privately](docs/site-reconciliation.md) with `npm run reconcile:sites`.
+
 ## Stack
 
 - **Next.js 16** App Router, static export to `out/`
