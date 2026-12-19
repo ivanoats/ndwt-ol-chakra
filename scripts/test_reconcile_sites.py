@@ -274,6 +274,39 @@ class Reconciliation(unittest.TestCase):
         with self.assertRaises(ValueError):
             r.read_links(path)
 
+    def test_invalid_wordpress_coordinates_skip_only_the_historical_distance(self):
+        context = {"wp_id": "post", "arc_global_id": "a", "ndwt_live_id": "n"}
+        for lat, lon in (
+            ("404", "-120"),
+            ("-91", "120"),
+            ("44", "181"),
+            ("44", "-181"),
+            ("NaN", "-120"),
+            ("44", "inf"),
+            ("-inf", ""),
+            ("", "unknown"),
+        ):
+            with self.subTest(lat=lat, lon=lon):
+                links = {"s": {**context, "wp_lat": lat, "wp_lon_west": lon}}
+                (row,) = r.compare(self.sources, links)
+                self.assertEqual(row["flags"], "wp snapshot invalid coordinates")
+                self.assertNotIn("sf_wp_metres_west", row)
+                self.assertEqual((row["wp_lat"], row["wp_lon_west"]), (lat, lon))
+                self.assertEqual(
+                    (row["arc_metres_west"], row["ndwt_metres_west"]), (0, 0)
+                )
+
+    def test_wordpress_coordinate_boundaries_and_missing_values(self):
+        context = {"wp_id": "post", "arc_global_id": "a", "ndwt_live_id": "n"}
+        for lat, lon in (("-90", "-180"), ("90", "180"), ("0", "0")):
+            links = {"s": {**context, "wp_lat": lat, "wp_lon_west": lon}}
+            (row,) = r.compare(self.sources, links)
+            self.assertGreater(row["sf_wp_metres_west"], 0)
+            self.assertEqual(row["flags"], "wp snapshot point differs")
+        (row,) = r.compare(self.sources, {"s": {**context, "wp_lat": "  "}})
+        self.assertNotIn("sf_wp_metres_west", row)
+        self.assertEqual(row["flags"], "wp snapshot coordinate coverage differs")
+
     def test_arcgis_count_guard(self):
         feature = {
             "properties": {

@@ -47,6 +47,9 @@ these files to issues, PRs, build artifacts or public maps.
 
 The report preserves original values. Distance calculations interpret both
 signs of Salesforce longitude and historical `wp_lon_west` as degrees west.
+If a historical coordinate is nonnumeric, nonfinite, or outside the inclusive
+range of ±90° latitude or ±180° longitude, the row gets
+`wp snapshot invalid coordinates`. Its WordPress distance stays blank.
 Positive Salesforce longitudes still receive a flag. Name and river
 comparisons ignore case and surrounding whitespace and treat missing and
 empty text alike. Invalid river miles are flagged by source.

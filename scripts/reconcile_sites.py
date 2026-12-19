@@ -226,6 +226,34 @@ def mile(value):
     return number if math.isfinite(number) else INVALID_MILE
 
 
+def compare_wordpress_point(site, row, flags):
+    point = {}
+    for axis, field, limit in (("lat", "wp_lat", 90), ("lon", "wp_lon_west", 180)):
+        raw = row[field]
+        if raw is None or (isinstance(raw, str) and not raw.strip()):
+            point[axis] = None
+            continue
+        try:
+            value = float(raw)
+        except (ValueError, TypeError, OverflowError):
+            flags.append("wp snapshot invalid coordinates")
+            return
+        if not math.isfinite(value) or abs(value) > limit:
+            flags.append("wp snapshot invalid coordinates")
+            return
+        point[axis] = -abs(value) if axis == "lon" else value
+
+    metres = distance(site, point)
+    if metres is not None:
+        row["sf_wp_metres_west"] = round(metres, 2)
+        if metres > POINT_TOLERANCE_M:
+            flags.append("wp snapshot point differs")
+    elif (None not in point.values()) != (
+        site["lat"] is not None and site["lon"] is not None
+    ):
+        flags.append("wp snapshot coordinate coverage differs")
+
+
 def compare(sources, crosswalk):
     sf = sources["sf"]
     links = {
@@ -276,20 +304,7 @@ def compare(sources, crosswalk):
                 flags.append(src + " name differs")
         row.update({field: context.get(field) for field in CONTEXT})
         if context.get("wp_id"):
-            lat, lon = context.get("wp_lat"), context.get("wp_lon_west")
-            wp = {
-                "lat": float(lat) if lat not in (None, "") else None,
-                "lon": -abs(float(lon)) if lon not in (None, "") else None,
-            }
-            metres = distance(site, wp)
-            if metres is not None:
-                row["sf_wp_metres_west"] = round(metres, 2)
-                if metres > POINT_TOLERANCE_M:
-                    flags.append("wp snapshot point differs")
-            elif (wp["lat"] is not None and wp["lon"] is not None) != (
-                site["lat"] is not None and site["lon"] is not None
-            ):
-                flags.append("wp snapshot coordinate coverage differs")
+            compare_wordpress_point(site, row, flags)
         row["flags"] = " | ".join(flags)
         yield row
     for key in sorted(crosswalk.keys() - sf.keys()):
