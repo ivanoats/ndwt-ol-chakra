@@ -19,6 +19,9 @@ ARCGIS = (
     "Washington_Water_Trails/FeatureServer/0/query"
 )
 PUBLISHED = "https://ndwt-ol-chakra.netlify.app/data/ndwt.geojson"
+POINT_TOLERANCE_M = 1
+PUBLISHED_CANDIDATE_RADIUS_M = 25
+INVALID_MILE = object()
 FIELDS = {
     "id": "Id",
     "name": "Name",
@@ -52,7 +55,7 @@ CONTEXT = (
 def private_folder(path, checkout):
     resolved = path.resolve()
     if (
-        resolved != path.absolute()
+        resolved != path
         or resolved.is_relative_to(checkout.resolve())
         or any((p / ".git").exists() for p in (resolved, *resolved.parents))
     ):
@@ -68,7 +71,7 @@ def index(records):
     result = {}
     for record in records:
         key = record["id"]
-        if not key or key in result or not record["name"]:
+        if not key or key in result or not (record["name"] or "").strip():
             raise ValueError("Missing or duplicate source ID")
         for field, limit in (("lat", 90), ("lon", 180)):
             value = record[field]
@@ -176,19 +179,34 @@ def distance(sf, other):
     return 12_742_000 * math.asin(math.sqrt(min(1, h)))
 
 
-def matches(sf, sites, column, crosswalk):
+def normalized_text(value):
+    return (value or "").strip().casefold()
+
+
+def matches(sf, sites, column, crosswalk, radius):
     # Preserve reviewed links even if a point moves or a name changes.
-    linked = {k: r[column] for k, r in crosswalk.items() if r[column]}
+    linked = {k: r[column] for k, r in crosswalk.items() if k in sf and r[column]}
+    if column == "arc_global_id":
+        # Keep the original source IDs in reports and existing snapshots.
+        def global_id(value):
+            return value.strip().removeprefix("{").removesuffix("}").casefold()
+
+        original = {global_id(key): key for key in sites}
+        if len(original) != len(sites):
+            raise ValueError("Duplicate ArcGIS GlobalID")
+        linked = {k: original.get(global_id(v), v) for k, v in linked.items()}
     reserved = set(linked.values())
     candidates = {}
     for key, row in sf.items():
         if key in linked:
             continue
         for target, site in sites.items():
-            if target in reserved or row["name"].casefold() != site["name"].casefold():
+            if target in reserved or normalized_text(row["name"]) != normalized_text(
+                site["name"]
+            ):
                 continue
             metres = distance(row, site)
-            if metres is not None and metres <= 1:
+            if metres is not None and metres <= radius:
                 candidates.setdefault(key, []).append(target)
     # A candidate must be unique in both directions.
     counts = Counter(t for choices in candidates.values() for t in choices)
@@ -199,19 +217,32 @@ def matches(sf, sites, column, crosswalk):
 
 
 def mile(value):
-    return None if value in (None, "") else float(value)
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return INVALID_MILE
+    return number if math.isfinite(number) else INVALID_MILE
 
 
 def compare(sources, crosswalk):
     sf = sources["sf"]
     links = {
-        src: matches(sf, sources[src], col, crosswalk)
-        for src, col in (("arc", "arc_global_id"), ("ndwt", "ndwt_live_id"))
+        "arc": matches(
+            sf, sources["arc"], "arc_global_id", crosswalk, POINT_TOLERANCE_M
+        ),
+        "ndwt": matches(
+            sf, sources["ndwt"], "ndwt_live_id", crosswalk, PUBLISHED_CANDIDATE_RADIUS_M
+        ),
     }
     for key, site in sf.items():
         context = crosswalk.get(key, {})
         row = {"sf_" + k: v for k, v in site.items()}
         flags = []
+        sf_mile = mile(site["mile"])
+        if sf_mile is INVALID_MILE:
+            flags.append("sf mile not numeric")
         if site["lat"] is None or site["lon"] is None:
             flags.append("Missing coordinates")
         if (site["lon"] or 0) > 0:
@@ -230,45 +261,61 @@ def compare(sources, crosswalk):
             metres = distance(site, other)
             if metres is not None:
                 row[src + "_metres_west"] = round(metres, 2)
-                if metres > 1:
+                if metres > POINT_TOLERANCE_M:
                     flags.append(src + " point differs")
             elif other["lat"] is None or other["lon"] is None:
                 flags.append(src + " missing coordinates")
-            if site["river"] != other["river"]:
+            if normalized_text(site["river"]) != normalized_text(other["river"]):
                 flags.append(src + " river differs")
-            if mile(site["mile"]) != mile(other["mile"]):
+            other_mile = mile(other["mile"])
+            if other_mile is INVALID_MILE:
+                flags.append(src + " mile not numeric")
+            elif sf_mile is not INVALID_MILE and sf_mile != other_mile:
                 flags.append(src + " mile differs")
-            if site["name"] != other["name"]:
+            if normalized_text(site["name"]) != normalized_text(other["name"]):
                 flags.append(src + " name differs")
         row.update({field: context.get(field) for field in CONTEXT})
         if context.get("wp_id"):
+            lat, lon = context.get("wp_lat"), context.get("wp_lon_west")
             wp = {
-                "lat": context.get("wp_lat") or None,
-                "lon": context.get("wp_lon_west") or None,
+                "lat": float(lat) if lat not in (None, "") else None,
+                "lon": -abs(float(lon)) if lon not in (None, "") else None,
             }
-            metres = distance(site, {k: float(v) if v else None for k, v in wp.items()})
+            metres = distance(site, wp)
             if metres is not None:
                 row["sf_wp_metres_west"] = round(metres, 2)
-                if metres > 1:
+                if metres > POINT_TOLERANCE_M:
                     flags.append("wp snapshot point differs")
-            elif bool(wp["lat"] and wp["lon"]) != (
+            elif (wp["lat"] is not None and wp["lon"] is not None) != (
                 site["lat"] is not None and site["lon"] is not None
             ):
                 flags.append("wp snapshot coordinate coverage differs")
         row["flags"] = " | ".join(flags)
         yield row
+    for key in sorted(crosswalk.keys() - sf.keys()):
+        context = crosswalk[key]
+        yield {
+            "flags": "crosswalk sf_id not in Salesforce",
+            "sf_id": key,
+            "arc_id": context["arc_global_id"],
+            "ndwt_id": context["ndwt_live_id"],
+            **{field: context.get(field) for field in CONTEXT},
+        }
     for src in ("arc", "ndwt"):
-        used = {v for k, v in links[src].items() if k in sf}
+        used = set(links[src].values())
         for key in sorted(sources[src].keys() - used):
+            flags = [src + " only / unlinked"]
+            if mile(sources[src][key]["mile"]) is INVALID_MILE:
+                flags.append(src + " mile not numeric")
             yield {
-                "flags": src + " only / unlinked",
+                "flags": " | ".join(flags),
                 **{src + "_" + k: v for k, v in sources[src][key].items()},
             }
 
 
 def changes(before, after):
     for src, records in after.items():
-        old = before[src]
+        old = before.get(src, {})
         for key in sorted(old.keys() | records.keys()):
             if key not in old or key not in records:
                 yield {
@@ -280,12 +327,13 @@ def changes(before, after):
                 }
                 continue
             for field, value in records[key].items():
-                if value != old[key][field]:
+                previous = old[key].get(field)
+                if value != previous:
                     yield {
                         "source": src,
                         "id": key,
                         "field": field,
-                        "before": old[key][field],
+                        "before": previous,
                         "after": value,
                     }
 
@@ -371,7 +419,12 @@ def main():
     step = "private output folder"
     try:
         folder = private_folder(
-            Path.home() / ".local/share/ndwt-reconciliation",
+            Path(
+                os.environ.get(
+                    "NDWT_RECONCILE_DIR",
+                    Path.home() / ".local/share/ndwt-reconciliation",
+                )
+            ),
             Path(__file__).resolve().parents[1],
         )
         step = "private crosswalk"
@@ -384,10 +437,12 @@ def main():
         ndwt = index(map_rows(get_json(PUBLISHED), False))
         step = "report comparison and storage"
         dest = save(folder, {"sf": sf, "arc": arc, "ndwt": ndwt}, links)
-    except Exception:  # noqa: BLE001 - never expose a sensitive exception
+    except Exception as error:  # noqa: BLE001 - never expose a sensitive exception
         # CLI messages and parsing exceptions can contain credentials or records.
-        sys.exit(f"Reconciliation stopped at {step}. No new baseline saved.")
-    print(f"Private review saved in ~/.local/share/ndwt-reconciliation/{dest.name}/")
+        sys.exit(
+            f"Reconciliation stopped at {step} ({type(error).__name__}). No new baseline saved."
+        )
+    print(f"Private review saved in {dest}/")
 
 
 if __name__ == "__main__":

@@ -70,6 +70,26 @@ class Reconciliation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.salesforce(self.root)
 
+    def test_alternative_private_folder(self):
+        home = self.root / "home"
+        (home / ".git").mkdir(parents=True)
+        private = self.root / "secure"
+        with (
+            patch.object(r.Path, "home", return_value=home),
+            patch.object(r.sys, "argv", ["test"]),
+            patch.dict(os.environ, {}, clear=True),
+            patch.object(r.os, "umask"),
+            patch.object(r, "salesforce", side_effect=FileNotFoundError) as sf,
+        ):
+            with self.assertRaisesRegex(SystemExit, "private output folder"):
+                r.main()
+            sf.assert_not_called()
+            os.environ["NDWT_RECONCILE_DIR"] = str(private)
+            with self.assertRaisesRegex(SystemExit, "FileNotFoundError"):
+                r.main()
+            sf.assert_called_once_with(private)
+            self.assertEqual(private.stat().st_mode & 0o777, 0o700)
+
     def test_redact_errors(self):
         with (
             patch.object(r, "private_folder", return_value=self.root),
@@ -85,6 +105,7 @@ class Reconciliation(unittest.TestCase):
             with self.assertRaises(SystemExit) as err:
                 r.main()
             self.assertNotIn("secret", str(err.exception))
+            self.assertIn("CalledProcessError", str(err.exception))
             self.assertFalse(list(self.root.iterdir()))
 
     def test_no_live_ci(self):
@@ -97,7 +118,12 @@ class Reconciliation(unittest.TestCase):
             sf.assert_not_called()
 
     def test_duplicate_or_incomplete_sources(self):
-        for rows in ([], [site("1"), site("1")], [site("1", lat=100)]):
+        for rows in (
+            [],
+            [site("1"), site("1")],
+            [site("1", lat=100)],
+            [site("1", name=" ")],
+        ):
             with self.assertRaises(ValueError):
                 r.index(rows)
         with self.assertRaises(ValueError):
@@ -146,6 +172,77 @@ class Reconciliation(unittest.TestCase):
         self.sources["sf"]["s"]["lat"] = None
         self.assertIn("Missing coordinates", next(r.compare(self.sources, {}))["flags"])
 
+    def test_stale_crosswalk_reports_missing_sf_and_releases_targets(self):
+        links = {"gone": {"arc_global_id": "a", "ndwt_live_id": "n", "wp_id": "post"}}
+        candidate, stale = r.compare(self.sources, links)
+        for src in ("arc", "ndwt"):
+            self.assertEqual(candidate[src + "_link"], "candidate")
+        self.assertEqual(stale["flags"], "crosswalk sf_id not in Salesforce")
+        self.assertEqual(
+            [stale[k] for k in ("sf_id", "arc_id", "ndwt_id", "wp_id")],
+            ["gone", "a", "n", "post"],
+        )
+
+    def test_global_id_format_preserves_reviewed_target_and_raw_source_id(self):
+        self.sources["arc"] = r.index([site("{ABC}", name="Changed")])
+        links = {"s": {"arc_global_id": "abc", "ndwt_live_id": ""}}
+        (row,) = r.compare(self.sources, links)
+        self.assertEqual((row["arc_link"], row["arc_id"]), ("crosswalk", "{ABC}"))
+        self.sources["arc"]["abc"] = site("abc")
+        with self.assertRaisesRegex(ValueError, "Duplicate ArcGIS GlobalID"):
+            list(r.compare(self.sources, links))
+
+    def test_published_candidate_radius_and_ambiguity(self):
+        for src, key in (("arc", "a"), ("ndwt", "n")):
+            self.sources[src][key]["lat"] += 0.0002  # About 22 meters.
+        row = next(r.compare(self.sources, {}))
+        self.assertEqual(row["ndwt_link"], "candidate")
+        self.assertIn("ndwt point differs", row["flags"])
+        self.assertIsNone(row["arc_id"])
+        self.sources["ndwt"]["n2"] = site("n2")
+        self.assertIsNone(next(r.compare(self.sources, {}))["ndwt_id"])
+        del self.sources["ndwt"]["n2"]
+        self.sources["ndwt"]["n"]["lat"] += 0.0001  # Now about 33 meters.
+        self.assertIsNone(next(r.compare(self.sources, {}))["ndwt_id"])
+
+    def test_normalized_text_and_invalid_miles(self):
+        self.sources["sf"]["s"].update(river=None, mile="1.0")
+        self.sources["arc"]["a"].update(name=" EXAMPLE ", river="", mile="12 approx")
+        self.sources["ndwt"]["n"].update(river="  ")
+        (row,) = r.compare(self.sources, {})
+        self.assertEqual(row["flags"], "arc mile not numeric")
+        self.assertEqual(row["arc_mile"], "12 approx")
+        self.sources["sf"]["s"]["mile"] = "NaN"
+        self.sources["arc"]["a"]["name"] = "Elsewhere"
+        row, other = r.compare(self.sources, {})
+        self.assertIn("sf mile not numeric", row["flags"])
+        self.assertNotIn("mile differs", row["flags"])
+        self.assertIn("arc mile not numeric", other["flags"])
+
+    def test_older_snapshot_missing_source_and_field(self):
+        old = {"sf": {"s": site("s")}, "arc": self.sources["arc"]}
+        del old["sf"]["s"]["river"]
+        delta = list(r.changes(old, self.sources))
+        self.assertEqual(
+            delta,
+            [
+                {
+                    "source": "sf",
+                    "id": "s",
+                    "field": "river",
+                    "before": None,
+                    "after": "Test",
+                },
+                {
+                    "source": "ndwt",
+                    "id": "n",
+                    "field": "record",
+                    "before": None,
+                    "after": "Example",
+                },
+            ],
+        )
+
     def test_snapshots_and_spreadsheet_safety(self):
         first = r.save(self.root, self.sources, {})
         self.sources["sf"]["s"]["name"] = "=1+1"
@@ -168,9 +265,11 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(r.read_links(path), {})
         header = "sf_id,arc_global_id,ndwt_live_id,wp_id,wp_lat,wp_lon_west\n"
         line = "s,a,n,post,44,-120\n"
-        path.write_text(header + line)
-        (row,) = r.compare(self.sources, r.read_links(path))
-        self.assertEqual(row["sf_wp_metres_west"], 0)
+        for lon in ("120", "-120"):
+            path.write_text(header + f"s,a,n,post,44,{lon}\n")
+            (row,) = r.compare(self.sources, r.read_links(path))
+            self.assertEqual(row["sf_wp_metres_west"], 0)
+            self.assertEqual(row["wp_lon_west"], lon)
         path.write_text(header + line + line)
         with self.assertRaises(ValueError):
             r.read_links(path)
