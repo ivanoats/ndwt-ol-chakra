@@ -85,8 +85,16 @@ jobs:
         run: |
           set -euo pipefail
           echo "Fetching ${REGION}.mbtiles from NOAA NCDS..."
-          curl -sSL --fail --max-time 600 -o "${REGION}.mbtiles" \
-            "https://distribution.charts.noaa.gov/ncds/mbtiles/${REGION}.mbtiles"
+          # Bound each connection attempt and retry transient NOAA outages.
+          # A large regional file can still take up to 10 minutes to transfer.
+          curl -fsSL --connect-timeout 15 --max-time 600 \
+            --retry 3 --retry-connrefused --retry-max-time 600 \
+            --remove-on-error -o "${REGION}.mbtiles" \
+            "https://distribution.charts.noaa.gov/ncds/mbtiles/${REGION}.mbtiles" || {
+              status=$?
+              echo "::error::NOAA download failed for ${REGION} (curl exit ${status}). Skipping chart conversion and R2 upload."
+              exit "$status"
+            }
           # Sanity: NCDS regions are at minimum 30 MB. Anything smaller
           # is likely an upstream 404 served as HTML.
           size=$(stat -c%s "${REGION}.mbtiles")
