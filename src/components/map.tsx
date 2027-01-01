@@ -80,6 +80,12 @@ interface MapComponentProps {
   readonly getSite: GetSite;
 }
 
+// Milliseconds new tiles take to fade in. OpenLayers 10.9 can stop
+// drawing partway through a fade when tiles from two zoom levels are on
+// screen, which leaves old tiles on top until the map moves. Every tile
+// source passes this to skip the fade.
+const NO_FADE = 0;
+
 const DEFAULT_OVERLAYS: ReadonlySet<OverlayId> = new Set<OverlayId>([
   'openseamap',
 ]);
@@ -110,13 +116,14 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
     // user's selections. The two sync effects below handle later
     // toggles without rebuilding the map.
     const osmLayer = new TileLayer({
-      source: new OSM(),
+      source: new OSM({ transition: NO_FADE }),
       visible: activeBaseMap === 'osm' || activeBaseMap === 'noaa-charts',
     });
     // USGS National Map — official US government topographic basemap.
     // Service docs: https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer
     const usgsLayer = new TileLayer({
       source: new XYZ({
+        transition: NO_FADE,
         url: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',
         attributions: 'Map data: © <a href="https://www.usgs.gov/">USGS</a>',
         maxZoom: 16,
@@ -127,6 +134,7 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
     // {a-c} is an OL subdomain template expanded to a/b/c for load balancing.
     const openTopoLayer = new TileLayer({
       source: new XYZ({
+        transition: NO_FADE,
         url: 'https://{a-c}.tile.opentopomap.org/{z}/{x}/{y}.png',
         attributions:
           'Map data: © OpenStreetMap contributors, SRTM | Map style: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
@@ -138,6 +146,7 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
     // Uses ArcGIS z/y/x ordering (the path flips x/y).
     const aerialLayer = new TileLayer({
       source: new XYZ({
+        transition: NO_FADE,
         url: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
         attributions:
           'Imagery: © <a href="https://www.usgs.gov/">USGS</a> National Map',
@@ -148,6 +157,7 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
     const openSeaLayer = new TileLayer({
       zIndex: 10,
       source: new XYZ({
+        transition: NO_FADE,
         url: 'https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',
         attributions:
           'Marine data: © <a href="https://www.openseamap.org">OpenSeaMap</a> contributors',
@@ -157,6 +167,7 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
     const hikingLayer = new TileLayer({
       zIndex: 5,
       source: new XYZ({
+        transition: NO_FADE,
         url: 'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png',
         attributions:
           'Trail data: © OpenStreetMap contributors | <a href="https://waymarkedtrails.org">Waymarked Trails</a>',
@@ -175,6 +186,7 @@ export default function MapComponent({ sites, getSite }: MapComponentProps) {
         NOAA_CHARTS_PMTILES_URL === ''
           ? undefined
           : new NOAAChartSource({
+              transition: NO_FADE,
               url: NOAA_CHARTS_PMTILES_URL,
               attributions:
                 'Charts: © <a href="https://nauticalcharts.noaa.gov/">NOAA Office of Coast Survey</a> — <strong>Not for navigation</strong>',
