@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 // Each zoom level gets its own flat color, so any tile left over from
 // another zoom is easy to find.
 const red = (zoom: number) => zoom * 10;
+const START_ZOOM = 7;
+const ZOOM_OUTS = 2;
 
 test.describe('map tiles on a phone-size screen', () => {
   test.use({
@@ -31,7 +33,7 @@ test.describe('map tiles on a phone-size screen', () => {
     );
     await page.waitForTimeout(1500);
 
-    for (let click = 0; click < 2; click++) {
+    for (let click = 0; click < ZOOM_OUTS; click++) {
       await page.locator('.ol-zoom-out').click();
       await page.waitForTimeout(500);
     }
@@ -53,6 +55,8 @@ test.describe('map tiles on a phone-size screen', () => {
         Object.entries(counts).filter(([, count]) => count > 500)
       );
     });
-    expect(Object.keys(shades), JSON.stringify(shades)).toHaveLength(1);
+    expect(Object.keys(shades), JSON.stringify(shades)).toEqual([
+      String(red(START_ZOOM - ZOOM_OUTS)),
+    ]);
   });
 });
